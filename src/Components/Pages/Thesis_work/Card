@@ -1,0 +1,849 @@
+import React, { useState, useCallback, useEffect } from "react";
+import styled from "styled-components";
+
+const CardData = ({
+  coverSrc = "https://picsum.photos/seed/cover/600/400",
+  pages = [
+    {
+      image: "https://picsum.photos/seed/page1/600/400",
+      title: "Welcome to Our Journey",
+      content: "Discover amazing stories and experiences that await you in this digital book.",
+      subtitle: "Chapter 1"
+    },
+    {
+      image: "https://picsum.photos/seed/page2/600/400",
+      title: "Exploring New Horizons",
+      content: "Every page brings new adventures and insights into the world around us.",
+      subtitle: "Chapter 2"
+    },
+    {
+      image: "https://picsum.photos/seed/page3/600/400",
+      title: "The Art of Discovery",
+      content: "Learning never stops when you approach life with curiosity and wonder.",
+      subtitle: "Chapter 3"
+    },
+    {
+      image: "https://picsum.photos/seed/page4/600/400",
+      title: "Building Tomorrow",
+      content: "Innovation and creativity shape the future we're building together.",
+      subtitle: "Chapter 4"
+    },
+    {
+      image: "https://picsum.photos/seed/page5/600/400",
+      title: "Connected Worlds",
+      content: "Technology brings us closer and opens doors to endless possibilities.",
+      subtitle: "Chapter 5"
+    },
+    {
+      image: "https://picsum.photos/seed/page6/600/400",
+      title: "Sustainable Future",
+      content: "Creating a better world for generations to come through mindful choices.",
+      subtitle: "Chapter 6"
+    }
+  ],
+  autoFlipDelay = 3000,
+  enableAutoFlip = true,
+}) => {
+  const [flippedCount, setFlippedCount] = useState(0);
+  const [isAutoFlipping, setIsAutoFlipping] = useState(enableAutoFlip);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+  const [loadedImages, setLoadedImages] = useState(new Set());
+  const total = pages.length;
+
+  // Check screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Preload all images
+  useEffect(() => {
+    const allImages = [coverSrc, ...pages.map(page => page.image)];
+    let loadedCount = 0;
+
+    const preloadImage = (src) => {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          setLoadedImages(prev => new Set([...prev, src]));
+          loadedCount++;
+          if (loadedCount === allImages.length) {
+            setImagesLoaded(true);
+          }
+          resolve();
+        };
+        img.onerror = () => {
+          loadedCount++;
+          if (loadedCount === allImages.length) {
+            setImagesLoaded(true);
+          }
+          resolve();
+        };
+        img.src = src;
+      });
+    };
+
+    Promise.all(allImages.map(preloadImage));
+  }, [coverSrc, pages]);
+
+  const next = useCallback(() => {
+    if (isMobile) {
+      setFlippedCount((c) => {
+        const nextCount = c + 1;
+        if (nextCount > total && isAutoFlipping) {
+          return 0;
+        }
+        return Math.min(nextCount, total);
+      });
+    } else {
+      setCurrentIndex((c) => {
+        const nextIndex = c + 1;
+        if (nextIndex >= total && isAutoFlipping) {
+          return 0;
+        }
+        return Math.min(nextIndex, total - 1);
+      });
+    }
+  }, [total, isAutoFlipping, isMobile]);
+
+  const prev = useCallback(() => {
+    if (isMobile) {
+      setFlippedCount((c) => Math.max(c - 1, 0));
+    } else {
+      setCurrentIndex((c) => Math.max(c - 1, 0));
+    }
+  }, [isMobile]);
+
+  const toggleAutoFlip = useCallback(() => {
+    setIsAutoFlipping(prev => !prev);
+  }, []);
+
+  // Auto-flip functionality
+  useEffect(() => {
+    if (!isAutoFlipping || isPaused || !imagesLoaded) return;
+
+    const interval = setInterval(() => {
+      next();
+    }, autoFlipDelay);
+
+    return () => clearInterval(interval);
+  }, [next, autoFlipDelay, isAutoFlipping, isPaused, imagesLoaded]);
+
+  const handleMouseEnter = useCallback(() => {
+    setIsPaused(true);
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setIsPaused(false);
+  }, []);
+
+  const onKeyDown = useCallback(
+    (e) => {
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === " ") {
+        e.preventDefault();
+        toggleAutoFlip();
+      }
+    },
+    [next, prev, toggleAutoFlip]
+  );
+
+  const handleManualClick = useCallback((clickNext) => {
+    setIsPaused(true);
+    if (clickNext) {
+      next();
+    }
+    setTimeout(() => setIsPaused(false), autoFlipDelay / 2);
+  }, [next, autoFlipDelay]);
+
+  const goToSlide = useCallback((index) => {
+    if (isMobile) {
+      setFlippedCount(index + 1);
+    } else {
+      setCurrentIndex(index);
+    }
+    setIsPaused(true);
+    setTimeout(() => setIsPaused(false), autoFlipDelay / 2);
+  }, [isMobile, autoFlipDelay]);
+
+  // Show loading state until images are loaded
+  if (!imagesLoaded) {
+    return (
+      <StyledWrapper>
+        <div className="loading-container">
+          <div className="loading-spinner"></div>
+          <p>Loading images...</p>
+        </div>
+      </StyledWrapper>
+    );
+  }
+
+  // Desktop Card Layout
+  if (!isMobile) {
+    return (
+      <StyledWrapper>
+        <div className="desktop-container">
+          <div className="desktop-header">
+            <h2>Interactive Gallery</h2>
+            <div className="desktop-controls">
+              <button 
+                type="button" 
+                onClick={prev} 
+                disabled={currentIndex === 0} 
+                aria-label="Previous"
+              >
+                ←
+              </button>
+              <span className="status">
+                {currentIndex + 1}/{total}
+              </span>
+              <button 
+                type="button" 
+                onClick={next} 
+                disabled={currentIndex === total - 1} 
+                aria-label="Next"
+              >
+                →
+              </button>
+              <button 
+                type="button" 
+                onClick={toggleAutoFlip}
+                className={`auto-toggle ${isAutoFlipping ? 'active' : ''}`}
+                aria-label={isAutoFlipping ? "Disable auto-flip" : "Enable auto-flip"}
+              >
+                {isAutoFlipping ? "⏸" : "▶"}
+              </button>
+            </div>
+          </div>
+
+          <div className="desktop-gallery" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+            {pages.map((page, index) => (
+              <div 
+                key={index} 
+                className={`desktop-card ${index === currentIndex ? 'active' : ''}`}
+                onClick={() => goToSlide(index)}
+              >
+                <div className="card-image">
+                  <img src={page.image} alt={`Page ${index + 1}`} />
+                </div>
+                <div className="card-info">
+                  <span className="card-subtitle">{page.subtitle}</span>
+                  <h3 className="card-title">{page.title}</h3>
+                  <p className="card-content">{page.content}</p>
+                </div>
+                <div className="card-overlay">
+                  <div className="overlay-content">
+                    <span className="overlay-subtitle">{page.subtitle}</span>
+                    <h3 className="overlay-title">{page.title}</h3>
+                    <p className="overlay-text">{page.content}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="desktop-dots">
+            {pages.map((_, index) => (
+              <button
+                key={index}
+                className={`dot ${index === currentIndex ? 'active' : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </StyledWrapper>
+    );
+  }
+
+  // Mobile Flip Book Layout (original design)
+  return (
+    <StyledWrapper>
+      <div
+        className="book"
+        role="button"
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        aria-label="Interactive flip book"
+      >
+        <div className="content">
+          <div className="hint">
+            {isAutoFlipping ? "Auto-flipping..." : "Click to flip →"}
+          </div>
+        </div>
+
+        <div
+          className={`cover leaf ${flippedCount > 0 ? "flipped" : ""}`}
+          onClick={() => handleManualClick(true)}
+          aria-hidden
+        >
+          <div className="cover-content">
+            <img src={coverSrc} alt="Cover" />
+            <div className="cover-overlay">
+              <h2>Interactive Book</h2>
+              <p>Click or wait for auto-flip</p>
+            </div>
+          </div>
+        </div>
+
+        {pages.map((page, i) => {
+          const z = 1000 - i - 1;
+          const flipped = flippedCount > i;
+          return (
+            <div
+              key={i}
+              className={`leaf page ${flipped ? "flipped" : ""}`}
+              style={{ zIndex: z }}
+              onClick={flipped ? undefined : () => handleManualClick(true)}
+              aria-hidden
+            >
+              <div className="page-content">
+                <img src={page.image} alt={`Page ${i + 1}`} />
+                <div className="page-overlay">
+                  <div className="page-info">
+                    <span className="subtitle">{page.subtitle}</span>
+                    <h3 className="title">{page.title}</h3>
+                    <p className="content">{page.content}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="controls">
+          <button 
+            type="button" 
+            onClick={prev} 
+            disabled={flippedCount === 0} 
+            aria-label="Previous page"
+          >
+            ←
+          </button>
+          <span className="status">
+            {flippedCount}/{total}
+          </span>
+          <button 
+            type="button" 
+            onClick={() => handleManualClick(true)} 
+            disabled={flippedCount === total} 
+            aria-label="Next page"
+          >
+            →
+          </button>
+          <button 
+            type="button" 
+            onClick={toggleAutoFlip}
+            className={`auto-toggle ${isAutoFlipping ? 'active' : ''}`}
+            aria-label={isAutoFlipping ? "Disable auto-flip" : "Enable auto-flip"}
+          >
+            {isAutoFlipping ? "⏸" : "▶"}
+          </button>
+        </div>
+      </div>
+    </StyledWrapper>
+  );
+};
+
+const StyledWrapper = styled.div`
+  /* Loading Styles */
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    color: #666;
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #4a90e2;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Desktop Card Gallery Styles */
+  .desktop-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .desktop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 10px;
+
+    h2 {
+      font-size: 28px;
+      color: #333;
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  .desktop-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    button {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+
+      &:hover:not([disabled]) {
+        background: #f8f9fa;
+        border-color: #4a90e2;
+        color: #4a90e2;
+      }
+
+      &[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .auto-toggle {
+      &.active {
+        background: #4a90e2 !important;
+        color: white;
+        border-color: #357abd;
+      }
+    }
+
+    .status {
+      font-size: 14px;
+      color: #666;
+      min-width: 60px;
+      text-align: center;
+      font-weight: 500;
+    }
+  }
+
+  .desktop-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .desktop-card {
+    position: relative;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      
+      .card-overlay {
+        opacity: 1;
+      }
+    }
+
+    &.active {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(74, 144, 226, 0.25);
+      border-color: #4a90e2;
+
+      .card-overlay {
+        opacity: 1;
+      }
+    }
+  }
+
+  .card-image {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  .desktop-card:hover .card-image img {
+    transform: scale(1.05);
+  }
+
+  .card-info {
+    padding: 20px;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: #4a90e2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+  }
+
+  .card-content {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+  }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.9), rgba(53, 122, 189, 0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .overlay-content {
+    max-width: 100%;
+  }
+
+  .overlay-subtitle {
+    font-size: 12px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 600;
+  }
+
+  .overlay-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+  }
+
+  .overlay-text {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  .desktop-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: #ddd;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #4a90e2;
+        transform: scale(1.1);
+      }
+
+      &.active {
+        background: #4a90e2;
+        transform: scale(1.3);
+      }
+    }
+  }
+
+  /* Mobile Flip Book Styles */
+  .book {
+    position: relative;
+    width: min(95vw, 400px);
+    height: min(60vh, 280px);
+    border-radius: 12px;
+    background: #111;
+    box-shadow: 1px 1px 12px rgba(0,0,0,0.8);
+    perspective: 2000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    padding: 10px;
+    outline: none;
+    margin: 20px auto;
+  }
+
+  .book, .content { transform-style: preserve-3d; }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f3f3f3, #e8e8e8);
+    overflow: hidden;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 12px;
+    opacity: 0.6;
+    user-select: none;
+  }
+
+  .leaf {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 1px 1px 12px rgba(0,0,0,0.6);
+    transform-origin: left center;
+    transition: transform 0.6s ease, box-shadow 0.3s ease;
+    backface-visibility: hidden;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .leaf:hover { 
+    box-shadow: 2px 2px 14px rgba(0,0,0,0.75); 
+  }
+
+  .leaf.flipped {
+    transform: rotateY(-180deg);
+    cursor: default;
+  }
+
+  .cover {
+    background: #000;
+    z-index: 2000;
+  }
+
+  .cover-content,
+  .page-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover-content img,
+  .page-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cover-overlay,
+  .page-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .cover-overlay {
+    flex-direction: column;
+    
+    h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    
+    p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  }
+
+  .page-info {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+  }
+
+  .content {
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0.95;
+    margin: 0;
+  }
+
+  .controls {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    z-index: 3000;
+  }
+
+  .controls button {
+    padding: 4px 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #222;
+    color: #eee;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .controls button:hover:not([disabled]) {
+    background: #333;
+    transform: translateY(-1px);
+  }
+
+  .controls button[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .controls .auto-toggle {
+    min-width: 24px;
+    
+    &.active {
+      background: #4a90e2 !important;
+      border-color: #357abd;
+    }
+  }
+
+  .controls .status {
+    color: #ddd;
+    font-size: 12px;
+    min-width: 30px;
+    text-align: center;
+  }
+
+  /* Responsive Media Queries */
+  @media (max-width: 768px) {
+    .desktop-container {
+      padding: 15px;
+    }
+
+    .desktop-header {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+
+      h2 {
+        font-size: 24px;
+      }
+    }
+
+    .desktop-gallery {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .book {
+      width: 98vw;
+      height: 50vh;
+      min-height: 250px;
+      padding: 5px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .desktop-container {
+      padding: 10px;
+    }
+
+    .desktop-gallery {
+      gap: 15px;
+    }
+
+    .desktop-card {
+      border-radius: 12px;
+    }
+
+    .card-info {
+      padding: 15px;
+    }
+
+    .card-title {
+      font-size: 18px;
+    }
+  }
+`;
+
+export default CardData;
