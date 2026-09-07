@@ -40,7 +40,7 @@ const ConferenceMenu = () => {
             {menuItems.map(item => (
               <li key={item}>
                 <a
-                  href='#'
+                  href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
                   className={`text-gray-700 block ${selectedItem === item ? 'selected' : ''}`}
                   onClick={() => setSelectedItem(item)}
                 >
@@ -54,10 +54,11 @@ const ConferenceMenu = () => {
           {boxItems.map(box => (
             <a
               key={box.label}
-              href='#'
+              href={`#${box.label.toLowerCase().replace(/\s+/g, '-')}`}
               className={`${box.color} text-white p-4 flex flex-col items-center ${
                 selectedBox === box.label ? 'selected-box' : ''
               }`}
+
               onClick={() => setSelectedBox(box.label)}
             >
               <i className={`fas fa-${box.icon} text-3xl mb-2`}></i>

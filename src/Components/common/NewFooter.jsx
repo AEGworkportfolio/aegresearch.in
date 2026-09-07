@@ -8,13 +8,12 @@ import {
   Instagram,
   Linkedin,
   Award,
-  Users,
   BookOpen,
   Home,
   ChevronRight,
   Facebook,
 } from 'lucide-react';
-import researchLogo from '../../assets/images/logos/Assurance/ResearchLens.jpeg';
+// import researchLogo from '../../assets/images/logos/Assurance/ResearchLens.jpeg';
 
 // CSS for particle animations and glowing effects
 const styles = `
@@ -86,26 +85,19 @@ const NewFooter = () => {
     { icon: Facebook, href: 'https://www.facebook.com/share/18hJpsqAGz/?mibextid=wwXIfr', label: 'Facebook' }
   ];
 
-  // Company info links - replacing navigation
-  const companyInfo = [
-    { name: 'About Us', icon: Users, description: 'Learn about our mission' },
-    { name: 'Our Services', icon: Award, description: 'Years of experience' },
-    { name: 'Contact Us', icon: BookOpen, description: 'Get in touch with us' },
-  ];
-
   // Quick Links
   const quickLinks = [
     { name: 'Home', path: '/', icon: Home },
-    { name: 'Services', path: '/Services', icon: Award },
-    { name: 'Products', path: '/Products', icon: BookOpen },
-    { name: 'Contact', path: '/ContactSection', icon: Mail },
+    { name: 'Services', path: '/services', icon: Award },
+    { name: 'Products', path: '/products', icon: BookOpen },
+    { name: 'Contact', path: '/contact-section', icon: Mail },
   ];
 
   // Service links with routes
   const serviceLinks = [
-    { name: 'Thesis Development', path: '/Thesis-Home', icon: ChevronRight },
-    { name: 'Conference & Events', path: '/ConferenceHome', icon: ChevronRight },
-    { name: 'Research & Developments', path: '/ResearchHome', icon: ChevronRight },
+    { name: 'Thesis Development', path: '/thesis-home', icon: ChevronRight },
+    { name: 'Conference & Events', path: '/conference-home', icon: ChevronRight },
+    { name: 'Research & Developments', path: '/research-home', icon: ChevronRight },
   ];
 
   return (
@@ -129,7 +121,7 @@ const NewFooter = () => {
 
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'>
         <motion.div
-          className='grid grid-cols-1 md:grid-cols-5 gap-8'
+          className='grid grid-cols-1 md:grid-cols-4 gap-8'
           variants={containerVariants}
           initial='hidden'
           whileInView='visible'
@@ -173,7 +165,7 @@ const NewFooter = () => {
             </div>
           </motion.div>
 
-          {/* Company Information - Replacing Navigation */}
+          {/* Company Information - Replacing Navigation
           <motion.div
             variants={itemVariants}
             className='flex flex-col space-y-4'
@@ -201,7 +193,7 @@ const NewFooter = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Quick Links */}
           <motion.div
@@ -263,7 +255,7 @@ const NewFooter = () => {
             <h3 className='text-lg font-semibold text-white'>Get in Touch</h3>
             <div className='flex flex-col space-y-3'>
               <a
-                href='mailto:aegconsultancyservices@gmail.com'
+                href='mailto:aeggrouphelpdesk@gmail.com'
                 className='flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 transition-colors duration-200 group'
                 style={{ textDecoration: 'none' }}
               >
@@ -271,7 +263,7 @@ const NewFooter = () => {
                   className='w-5 h-5 flex-shrink-0'
                   style={{ color: '#60A5FA', minWidth: '20px', minHeight: '20px' }}
                 />
-                <span>aegconsultancyservices@gmail.com</span>
+                <span>aeggrouphelpdesk@gmail.com</span>
               </a>
               <motion.div
                 className='flex items-center gap-2 text-sm text-gray-400 cursor-pointer'
@@ -296,7 +288,7 @@ const NewFooter = () => {
           </motion.div>
         </motion.div>
         <div>
-        
+
         </div>
 
         {/* Copyright Notice */}

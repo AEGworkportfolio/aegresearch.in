@@ -291,10 +291,7 @@ useEffect(() => {
 };
 
 // Keyframes for animations
-const flipAnimation = keyframes`
-  0% { transform: rotateY(0deg); }
-  100% { transform: rotateY(-180deg); }
-`;
+
 
 const progressAnimation = keyframes`
   from { transform: translateX(-100%); }

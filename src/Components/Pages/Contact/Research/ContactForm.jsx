@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../style/legacy/./Contact.css';
 import { FaUser, FaEnvelope, FaComment } from 'react-icons/fa';
-import ConferenceNav from '../common/ConferenceNav';
+
 // import Hero from './Hero';
 // import Footer from './Footer';
 // import NewHome from '../pages/Home';
@@ -41,7 +41,7 @@ const ResearchContactForm = () => {
 
   return (
     <>
-     
+
       <div className='contact-page'>
         <div className='contact-container'>
           <div className='form-container'>
@@ -127,7 +127,7 @@ const ResearchContactForm = () => {
             <div className='contact-details'>
               <p> Address:329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh </p>
               <p>Pin No.:462022</p>
-              <p>Email: aegconsultancyservices@gmail.com</p>
+              <p>Email: aeggrouphelpdesk@gmail.com</p>
               <p>Contact No.: 6268558700</p>
             </div>
           </div>

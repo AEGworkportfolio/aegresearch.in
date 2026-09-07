@@ -12,18 +12,10 @@ import {
   Phone,
   MapPin,
   Sparkles,
-  Globe,
-  BarChart,
-  Database,
-  Cloud,
-  Server,
-  Shield,
-  Cpu,
 } from 'lucide-react';
-import softwareVideo from '../assets/videos/software/software.mp4';
-import audienceVideo from '../assets/videos/software/Audience.mp4';
-import robotVideo from '../assets/videos/software/Robot.mp4';
+
 import NewFooter from '../../../common/NewFooter';
+
 import ContactWidget from '../../../ui/ContactWidget';
 
 const VideoCarouselPage = () => {
@@ -88,7 +80,7 @@ const VideoCarouselPage = () => {
         'https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=600&crop=center',
       description:
         'AEG organizes impactful conferences and tech-driven events worldwide. From planning to execution, we ensure seamless and engaging experiences.',
-      path: '/ConferenceHome',
+      path: '/conference-home',
       color: 'bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50',
       accent: 'from-amber-400 to-rose-400',
       glowColor: 'shadow-amber-200/50',
@@ -113,7 +105,7 @@ const VideoCarouselPage = () => {
         'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&h=600&crop=center',
       description:
         'At AEG Consultancy Services Pvt. Ltd., we focus on building innovative software through research, testing, and continuous improvement. Our aim is to create smart, efficient, and secure digital solutions.',
-      path: '/ResearchHome',
+      path: '/research-home',
       color: 'bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50',
       accent: 'from-emerald-400 to-teal-400',
       glowColor: 'shadow-emerald-200/50',
@@ -162,7 +154,7 @@ const VideoCarouselPage = () => {
         'Global Participation',
         'Live Streaming',
       ],
-      path: '/ConferenceHome',
+      path: '/conference-home',
       gradient: 'from-amber-400 to-rose-500',
       hoverGradient: 'from-amber-500 to-rose-600',
     },
@@ -179,32 +171,14 @@ const VideoCarouselPage = () => {
         'User-Friendly Designs',
         'Continuous Testing & Feedback',
       ],
-      path: '/ResearchHome',
+      path: '/research-home',
       gradient: 'from-emerald-400 to-teal-500',
       hoverGradient: 'from-emerald-500 to-teal-600',
     },
   ];
 
-  const features = [
-    {
-      title: 'AI-Powered Solutions',
-      description:
-        'Our AI algorithms analyze data patterns to deliver predictive insights and automation capabilities.',
-      icon: Sparkles,
-    },
-    {
-      title: 'Real-Time Analytics',
-      description:
-        'Monitor performance metrics and user behavior with our comprehensive dashboard.',
-      icon: BarChart,
-    },
-    {
-      title: 'End-to-End Encryption',
-      description:
-        'Military-grade security protocols to protect your sensitive business data.',
-      icon: Shield,
-    },
-  ];
+
+
 
   useEffect(() => {
     const checkIfMobile = () => {
@@ -415,13 +389,12 @@ const VideoCarouselPage = () => {
               {videos.map((video, index) => (
                 <div
                   key={video.id}
-                  className={`absolute inset-0 transition-all duration-700 ease-in-out cursor-pointer ${
-                    index === currentVideo
-                      ? 'opacity-100 z-10'
-                      : slidingDirection === 'right'
-                        ? 'opacity-0 translate-x-full'
-                        : 'opacity-0 -translate-x-full'
-                  }`}
+                  className={`absolute inset-0 transition-all duration-700 ease-in-out cursor-pointer ${index === currentVideo
+                    ? 'opacity-100 z-10'
+                    : slidingDirection === 'right'
+                      ? 'opacity-0 translate-x-full'
+                      : 'opacity-0 -translate-x-full'
+                    }`}
                   onClick={e => handleSlideClick(e, video.path)}
                   onKeyDown={e => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -603,11 +576,10 @@ const VideoCarouselPage = () => {
                       e.stopPropagation();
                       goToVideo(index);
                     }}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      index === currentVideo
-                        ? 'bg-blue-500 scale-125 shadow'
-                        : 'bg-slate-300 hover:bg-slate-400 hover:scale-110'
-                    }`}
+                    className={`w-2.5 h-2.5 rounded-full transition-all ${index === currentVideo
+                      ? 'bg-blue-500 scale-125 shadow'
+                      : 'bg-slate-300 hover:bg-slate-400 hover:scale-110'
+                      }`}
                   />
                 ))}
               </div>
@@ -748,7 +720,7 @@ const VideoCarouselPage = () => {
                     Email
                   </div>
                   <div className={`${typography.body} text-gray-600`}>
-                    aegconsultancyservices@gmail.com
+                    aeggrouphelpdesk@gmail.com
                   </div>
                 </div>
               </div>

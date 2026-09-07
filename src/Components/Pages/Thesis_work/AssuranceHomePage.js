@@ -1,18 +1,54 @@
 import React from "react";
-import { Element } from "react-scroll";
-import { BookOpen, History, FileText } from "lucide-react";
+import { BookOpen } from "lucide-react";
+import Navigation from "../Thesis_work/Navigation";
+import SEO from "../../common/SEO";
 
-import Navigation from "../Thesis_work/Navigation";   // 
-import HomeCrousal from "../Thesis_work/HomeCrousal";
-// import Se from "../Thesis_work/ResearchHubPage";
-import FlowChart from "../Thesis_work/FlowChart";
-import Form from "../Thesis_work/ContactForm";
-import ContactForm from "../Thesis_work/ContactForm";
-import ResearchHubPage from "./ResearchHubPage";
 
 const AssuranceHomePage = () => {
   return (
     <div>
+      <SEO 
+        title="Best Thesis Writing Services in Bhopal | Thesis Writing & SCI Paper Publication"
+        description="Assurance Education Group provides top-rated thesis writing, paper writing, SCI research paper guidance, and SCI paper publication services in Bhopal. Contact +91 6268558700."
+        keywords={[
+          "best thesis writing services in Bhopal",
+          "thesis writing",
+          "paper writing",
+          "sci research paper",
+          "research paper publication",
+          "sci paper publication",
+          "aegresearch",
+          "Scopus paper publication",
+          "Assurance Education Group"
+        ]}
+        canonicalPath="/thesis-home"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Thesis Writing Services", path: "/thesis-home" }
+        ]}
+        schemaData={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Thesis Writing Services in Bhopal",
+          "serviceType": "Thesis writing, paper writing and research paper publication",
+          "provider": { "@id": "https://aegresearch.in/#organization" },
+          "areaServed": { "@type": "City", "name": "Bhopal" },
+          "description": "Best thesis writing services in Bhopal by Assurance Education Group - thesis writing, paper writing, SCI research paper guidance, research paper publication, SCI paper publication and Scopus paper publication.",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Thesis and Publication Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thesis Writing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paper Writing" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SCI Research Paper Guidance" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Research Paper Publication" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SCI Paper Publication" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Scopus Paper Publication" } }
+            ]
+          }
+        }}
+      />
+
       {/* Navbar fixed top pe rahega */}
       <Navigation />
       <a

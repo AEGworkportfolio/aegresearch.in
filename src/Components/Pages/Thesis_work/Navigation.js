@@ -1,13 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Mail, Phone, User, Menu, X } from 'lucide-react';
 import HomeCrousal from './HomeCrousal';
-import ResearchHubPage from './ResearchHubPage';
 import NewFooter from '../../common/NewFooter';
 import FlowChart from './FlowChart';
 import ContactForm from './ContactForm';
-import { Link } from 'lucide-react';
 import researchLogo from '../../../assets/images/logos/Assurance/ResearchLens.jpeg';
 import MIan from './Sidebar/MIan';
+
+
+const navigationItems = [
+  { name: 'Home', to: 'home' },
+  { name: 'Our Services', to: 'services' },
+  { name: 'Research', to: 'research' },
+  { name: 'Contact Us', to: 'contact' },
+  { name: 'Back to Home', to: '/', external: true }
+];
 
 const Navigation = () => {
   const [activeSection, setActiveSection] = useState('Home');
@@ -16,15 +23,8 @@ const Navigation = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const sectionRefs = useRef({});
 
-  const navigationItems = [
-    { name: 'Home', to: 'home' },
-    { name: 'Our Services', to: 'services' },
-    { name: 'Research', to: 'research' },
-    { name: 'Contact Us', to: 'contact' },
-    { name: 'Back to Home', to: '/', external: true }
-  ];
-
   useEffect(() => {
+
     navigationItems.forEach(item => {
       if (!item.external) {
         sectionRefs.current[item.to] = document.getElementById(item.to);
@@ -127,7 +127,8 @@ const Navigation = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4" />
-                <span>+91 9229285100</span>
+                <span>+91 6268558700</span>
+
               </div>
             </div>
             <div
@@ -268,6 +269,21 @@ const Navigation = () => {
       <div id="home" className="pt-32">
         <HomeCrousal />
       </div>
+
+      <section className="mx-auto max-w-5xl px-4 py-12 text-center">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+          Best Thesis Writing Services in Bhopal
+        </h1>
+        <p className="text-gray-700 leading-relaxed">
+          Assurance Education Group (ResearchLens / aegresearch) provides the best thesis
+          writing services in Bhopal for PhD and M.Tech scholars. Our experts deliver
+          end-to-end thesis writing, paper writing, SCI research paper preparation,
+          research paper publication, SCI paper publication and Scopus paper publication
+          support &mdash; covering topic selection, research methodology, implementation in
+          MATLAB, ANSYS and Python, plagiarism-free writing, editing and journal submission.
+          Call <a href="tel:+916268558700" className="text-blue-700 font-semibold">+91 6268558700</a>.
+        </p>
+      </section>
 
       <div id="services" className="min-h-screen w-full flex items-center justify-center pt-20">
         {/* <ResearchHubPage/> */}

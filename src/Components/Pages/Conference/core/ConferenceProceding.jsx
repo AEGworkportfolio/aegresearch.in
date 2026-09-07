@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { FileText, Download, ExternalLink, Calendar, MapPin, History, ArrowLeft, Edit, Plus, Trash2 } from 'lucide-react';
+import { FileText, ExternalLink, Calendar, MapPin, History, Edit, Trash2 } from 'lucide-react';
+import SEO from '../../../common/SEO';
 
 const ConferenceProceedings = () => {
   const [selectedConference, setSelectedConference] = useState(0);
-  const [currentPage, setCurrentPage] = useState('main'); // 'main' or 'past-conferences'
+  const [currentPage] = useState('main');
+
+
   const [pastConferences, setPastConferences] = useState([
     {
       id: 1,
@@ -322,6 +325,12 @@ const ConferenceProceedings = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+      <SEO 
+        title="Conference Proceedings & Publications | Assurance Education Group Bhopal"
+        description="Access conference proceedings, research paper publications, and abstracts organized by Assurance Education Group in Bhopal. Call +91 6268558700."
+        canonicalPath="/conference-proceding"
+        keywords="conference proceedings, research paper publication, sci paper publication, thesis writing, paper writing, Bhopal academic conference, aegresearch"
+      />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">

@@ -1,5 +1,7 @@
 import React from 'react';
-import { Award, Trophy, Star, Medal } from 'lucide-react';
+import { Trophy, Star, Medal } from 'lucide-react';
+
+import SEO from '../../../common/SEO';
 
 const ConferenceAward = () => {
   const awards = [
@@ -104,6 +106,12 @@ const ConferenceAward = () => {
 
   return (
     <div className='min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8'>
+      <SEO 
+        title="Awards & Recognition - AIC REATHM 2025"
+        description="Celebrate excellence and innovation in our research community. View award categories, winners, and recognition programs for AIC REATHM 2025."
+        keywords={["conference awards", "best paper award", "young researcher award", "AIC REATHM awards"]}
+        canonicalPath="/conference-award"
+      />
       <div className='max-w-7xl mx-auto'>
         <div className='text-center mb-12'>
           <h1 className='text-4xl font-bold text-gray-900 mb-4'>

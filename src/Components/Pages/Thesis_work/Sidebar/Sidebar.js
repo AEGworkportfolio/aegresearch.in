@@ -1,5 +1,96 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronRight, ChevronDown, Users, BookOpen, Award, Calendar, Bell, Settings, Star, Search, Database, X } from 'lucide-react';
+import { ChevronRight, ChevronDown, Users, BookOpen, Award, Calendar, Star, Search, Database, X } from 'lucide-react';
+
+const sidebarSections = [
+  {
+    id: 'research',
+    title: 'Research & Communities',
+    icon: <Users className="w-5 h-5" />,
+    color: 'bg-blue-500',
+    items: [
+      {
+        id: 1,
+        title: "Research Communities",
+        icon: <Users className="w-4 h-4" />,
+        description: "Join active research groups",
+        badge: "12 Active",
+        color: "bg-blue-400"
+      },
+      {
+        id: 2,
+        title: "Collaboration Hub",
+        icon: <Users className="w-4 h-4" />,
+        description: "Team projects and partnerships",
+        badge: "Active",
+        color: "bg-teal-400"
+      },
+      {
+        id: 3,
+        title: "Featured Research",
+        icon: <Star className="w-4 h-4" />,
+        description: "Trending research topics",
+        badge: "Hot",
+        color: "bg-orange-400"
+      }
+    ]
+  },
+  {
+    id: 'publications',
+    title: 'Publications & Resources',
+    icon: <BookOpen className="w-5 h-5" />,
+    color: 'bg-green-500',
+    items: [
+      {
+        id: 4,
+        title: "Latest Publications",
+        icon: <BookOpen className="w-4 h-4" />,
+        description: "Recent papers and articles",
+        badge: "New",
+        color: "bg-green-400"
+      },
+      {
+        id: 5,
+        title: "Knowledge Base",
+        icon: <Database className="w-4 h-4" />,
+        description: "Documentation library",
+        badge: "100+ Docs",
+        color: "bg-pink-400"
+      },
+      {
+        id: 6,
+        title: "Research Tools",
+        icon: <Search className="w-4 h-4" />,
+        description: "Analysis and visualization tools",
+        badge: "6 Tools",
+        color: "bg-indigo-400"
+      }
+    ]
+  },
+  {
+    id: 'achievements',
+    title: 'Achievements & Events',
+    icon: <Award className="w-5 h-5" />,
+    color: 'bg-yellow-500',
+    items: [
+      {
+        id: 7,
+        title: "Awards & Recognition",
+        icon: <Award className="w-4 h-4" />,
+        description: "Achievement highlights",
+        badge: "5 Awards",
+        color: "bg-yellow-400"
+      },
+      {
+        id: 8,
+        title: "Upcoming Events",
+        icon: <Calendar className="w-4 h-4" />,
+        description: "Conferences and seminars",
+        badge: "3 Events",
+        color: "bg-purple-400"
+      }
+    ]
+  }
+];
 
 const AutoScrollSidebar = ({ isOpen = false, onClose = () => {} }) => {
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
@@ -8,121 +99,6 @@ const AutoScrollSidebar = ({ isOpen = false, onClose = () => {} }) => {
   const scrollContainerRef = useRef(null);
   const autoScrollRef = useRef(null);
 
-  // Organized sidebar data with sections
-  const sidebarSections = [
-    {
-      id: 'research',
-      title: 'Research & Communities',
-      icon: <Users className="w-5 h-5" />,
-      color: 'bg-blue-500',
-      items: [
-        {
-          id: 1,
-          title: "Research Communities",
-          icon: <Users className="w-4 h-4" />,
-          description: "Join active research groups",
-          badge: "12 Active",
-          color: "bg-blue-400"
-        },
-        {
-          id: 2,
-          title: "Collaboration Hub",
-          icon: <Users className="w-4 h-4" />,
-          description: "Team projects and partnerships",
-          badge: "Active",
-          color: "bg-teal-400"
-        },
-        {
-          id: 3,
-          title: "Featured Research",
-          icon: <Star className="w-4 h-4" />,
-          description: "Trending research topics",
-          badge: "Hot",
-          color: "bg-orange-400"
-        }
-      ]
-    },
-    {
-      id: 'publications',
-      title: 'Publications & Resources',
-      icon: <BookOpen className="w-5 h-5" />,
-      color: 'bg-green-500',
-      items: [
-        {
-          id: 4,
-          title: "Latest Publications",
-          icon: <BookOpen className="w-4 h-4" />,
-          description: "Recent papers and articles",
-          badge: "New",
-          color: "bg-green-400"
-        },
-        {
-          id: 5,
-          title: "Knowledge Base",
-          icon: <Database className="w-4 h-4" />,
-          description: "Documentation library",
-          badge: "100+ Docs",
-          color: "bg-pink-400"
-        },
-        {
-          id: 6,
-          title: "Research Tools",
-          icon: <Search className="w-4 h-4" />,
-          description: "Analysis and visualization tools",
-          badge: "6 Tools",
-          color: "bg-indigo-400"
-        }
-      ]
-    },
-    {
-      id: 'achievements',
-      title: 'Achievements & Events',
-      icon: <Award className="w-5 h-5" />,
-      color: 'bg-yellow-500',
-      items: [
-        {
-          id: 7,
-          title: "Awards & Recognition",
-          icon: <Award className="w-4 h-4" />,
-          description: "Achievement highlights",
-          badge: "5 Awards",
-          color: "bg-yellow-400"
-        },
-        {
-          id: 8,
-          title: "Upcoming Events",
-          icon: <Calendar className="w-4 h-4" />,
-          description: "Conferences and seminars",
-          badge: "3 Events",
-          color: "bg-purple-400"
-        }
-      ]
-    },
-    {
-      id: 'system',
-      title: 'System & Settings',
-      icon: <Settings className="w-5 h-5" />,
-      color: 'bg-gray-500',
-      items: [
-        {
-          id: 9,
-          title: "Notifications",
-          icon: <Bell className="w-4 h-4" />,
-          description: "Important updates and alerts",
-          badge: "8",
-          color: "bg-red-400"
-        },
-        {
-          id: 10,
-          title: "Preferences",
-          icon: <Settings className="w-4 h-4" />,
-          description: "Customize your experience",
-          badge: "",
-          color: "bg-gray-400"
-        }
-      ]
-    }
-  ];
 
   // Auto-scroll functionality
   useEffect(() => {

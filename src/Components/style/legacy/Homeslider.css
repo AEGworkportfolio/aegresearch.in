@@ -51,7 +51,8 @@
 }
 
 /* Heading styling */
-.slide-text h1 {
+.slide-text h1,
+.slide-text h2 {
   font-size: 40px;
   margin-bottom: 10px;
   font-weight: 600;
@@ -123,7 +124,8 @@
     height: 80vh;
   }
 
-  .slide-text h1 {
+  .slide-text h1,
+.slide-text h2 {
     font-size: 30px;
   }
 
@@ -143,7 +145,8 @@
     height: 60vh;
   }
 
-  .slide-text h1 {
+  .slide-text h1,
+.slide-text h2 {
     font-size: 24px;
   }
 
@@ -174,7 +177,8 @@
     height: 50vh;
   }
 
-  .slide-text h1 {
+  .slide-text h1,
+.slide-text h2 {
     font-size: 20px;
   }
 

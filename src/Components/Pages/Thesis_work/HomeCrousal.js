@@ -121,17 +121,17 @@ const HomeCarousel = () => {
       : 'translate-y-8 opacity-0'
   }`}
 >
-<h1 
-  className={`font-semibold mb-3 md:mb-4 transition-all duration-1000 delay-700 
+<h2
+  className={`font-semibold mb-3 md:mb-4 transition-all duration-1000 delay-700
     text-white drop-shadow-lg tracking-wide leading-snug
     text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl ${
-      index === currentSlide 
-        ? 'translate-x-0 opacity-100' 
+      index === currentSlide
+        ? 'translate-x-0 opacity-100'
         : 'translate-x-8 opacity-0'
   }`}
 >
   {slide.title}
-</h1>
+</h2>
 
 <p 
   className={`mb-4 md:mb-6 max-w-2xl mx-auto transition-all duration-1000 delay-900 
@@ -156,7 +156,7 @@ const HomeCarousel = () => {
     style={{
       transitionDelay: '1100ms'
     }}
-    onClick={() => window.location.href = "/ContactSection"}
+    onClick={() => window.location.href = ""}
   >
     Contact Us
   </button>

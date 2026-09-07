@@ -1,23 +1,54 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code, Users, FlaskConical, BookOpen } from 'lucide-react';
-import HeroCarousel from './HeroCarousel';
 import ServicesSection from './ServicesSection';
 import ContactSection from './ContactSection';
 import NewFooter from '../../common/NewFooter';
 import ContactWidget from '../../ui/ContactWidget';
-// import softwareVideo from '../../../assets/videos/software/software.mp4';
-// import audienceVideo from '../../../assets/videos/software/Audience.mp4';
-// import robotVideo from '../../../assets/videos/software/Robot.mp4';
 import GlobalStyle from '../../style/Global/GlobalStyle.jsx';
 import typography from '../../../utils/typography';
 
 // Import a background image (replace with your actual image path)
 import heroBgImage from '../../../assets/images/pages/Research/About.jpg';
+import SEO from '../../common/SEO';
 
 const Index = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState({});
+  const [, setIsVisible] = useState({});
+
+
+
+
+  const schemaData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Thesis writing and research paper publication services",
+      "provider": { "@id": "https://aegresearch.in/#organization" },
+      "areaServed": { "@type": "City", "name": "Bhopal" },
+      "description": "Best thesis writing services in Bhopal - thesis writing, paper writing, SCI research paper guidance, research paper publication, SCI paper publication and Scopus paper publication by Assurance Education Group.",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Academic Research Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thesis Writing" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paper Writing" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SCI Research Paper Guidance" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Research Paper Publication" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SCI Paper Publication" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Scopus Paper Publication" } }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://aegresearch.in/#website",
+      "url": "https://aegresearch.in/",
+      "name": "ResearchLens - Assurance Education Group",
+      "publisher": { "@id": "https://aegresearch.in/#organization" },
+      "inLanguage": "en-IN"
+    }
+  ];
 
  const services = [
   {
@@ -33,7 +64,7 @@ const Index = () => {
       'Thesis Writing & Editing',
       'Presentation & Viva Support',
     ],
-    path: '/Thesis-Home',
+    path: '/thesis-home',
     buttonText: 'Research Lens',
     gradient: 'from-indigo-500 to-purple-500',
     hoverGradient: 'from-indigo-500 to-purple-600',
@@ -51,7 +82,7 @@ const Index = () => {
       'Global Participation',
       'Live Streaming',
     ],
-    path: '/ConferenceHome',
+    path: '/conference-home',
     buttonText: 'AEG Research Solutions',
     gradient: 'from-indigo-500 to-purple-500',
     hoverGradient: 'from-indigo-500 to-purple-500',
@@ -69,7 +100,7 @@ const Index = () => {
       'User-Friendly Designs',
       'Continuous Testing & Feedback',
     ],
-    path: '/ResearchHome',
+    path: '/research-home',
     buttonText: 'AEG Consultancy Services',
     gradient: 'from-indigo-500 to-purple-500',
     hoverGradient: 'from-indigo-500 to-purple-500',
@@ -106,6 +137,24 @@ const Index = () => {
 
   return (
     <div className='min-h-screen overflow-hidden relative bg-gradient-to-br from-orange-100 via-orange-50 to-orange-100 font-sans'>
+      <SEO 
+        title="Best Thesis Writing Services in Bhopal"
+        description="Assurance Education Group (ResearchLens) offers the best thesis writing services in Bhopal, paper writing, SCI research paper guidance, research paper publication, and SCI paper publication. Call +91 6268558700."
+        keywords={[
+          "best thesis writing services in Bhopal",
+          "thesis writing",
+          "paper writing",
+          "sci research paper",
+          "research paper publication",
+          "sci paper publication",
+          "aegresearch",
+          "Assurance Education Group",
+          "thesis writing Bhopal"
+        ]}
+        canonicalPath="/"
+        schemaData={schemaData}
+      />
+
       {/* Animated Background */}
       <div className='fixed inset-0 overflow-hidden pointer-events-none'>
         {[...Array(15)].map((_, i) => (
@@ -153,15 +202,18 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="block mb-2">A E G Group</span>
+            <span className="block mb-2">AEG Group &ndash; Best Thesis Writing Services in Bhopal</span>
             <span className='bg-gradient-to-r from-purple-400 to-blue-400  bg-clip-text text-transparent'>
-              Engineering Excellence, Digital Innovation
+              Thesis Writing, Paper Writing &amp; Research Paper Publication
             </span>
           </motion.h1>
           <p
             className={`${typography.subtitle} text-white max-w-2xl mx-auto bg-black bg-opacity-40 p-4 rounded-lg backdrop-blur-sm`}
           >
-            AEG Group provides comprehensive end-to-end solutions in academic and professional domains, specializing in thesis development, conference and event management, as well as advanced research and innovation initiatives.
+            Assurance Education Group (ResearchLens / aegresearch) provides the best thesis writing
+            services in Bhopal &mdash; thesis writing, paper writing, SCI research paper guidance,
+            research paper publication, SCI paper publication and Scopus paper publication &mdash;
+            alongside academic conference management and research &amp; development. Call +91 6268558700.
           </p>
         </div>
       </div>

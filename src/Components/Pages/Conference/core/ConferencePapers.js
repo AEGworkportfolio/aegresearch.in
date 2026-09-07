@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { Search, ExternalLink, Clock } from 'lucide-react';
+import { Search, ExternalLink } from 'lucide-react';
+import SEO from '../../../common/SEO';
+
 
 const ConferencePapers = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [loadingLinks, setLoadingLinks] = useState(new Set());
+  const [searchTerm] = useState('');
+  const [, setLoadingLinks] = useState(new Set());
+
+
 
   // Papers data with the links you provided
   const papers = [
@@ -343,6 +347,21 @@ const ConferencePapers = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-4 sm:py-8 px-3 sm:px-6">
+      <SEO 
+        title="SCI Research Paper & Publication Proceedings"
+        description="Browse SCI research paper publication, conference paper proceedings, paper writing resources, and academic publications by Assurance Education Group."
+        keywords={[
+          "sci research paper",
+          "research paper publication",
+          "sci paper publication",
+          "paper writing",
+          "best thesis writing services in Bhopal",
+          "aegresearch",
+          "Assurance Education Group"
+        ]}
+        canonicalPath="/conference-papers"
+      />
+
       
       <div className="max-w-7xl mx-auto">
         {/* Header */}

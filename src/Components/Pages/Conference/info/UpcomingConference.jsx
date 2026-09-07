@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, MapPin, Users, Mail, ArrowRight } from 'lucide-react';
 import ConferenceNav from '../../../common/ConferenceNav';
+import SEO from '../../../common/SEO';
 
 const UpcomingConference = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -11,6 +12,12 @@ const UpcomingConference = () => {
 
   return (
     <>
+      <SEO 
+        title="Upcoming International Conferences"
+        description="Stay updated with upcoming global academic conferences, publication deadlines, events dates and venues."
+        keywords={["upcoming conferences", "academic events", "call for papers", "conference registration"]}
+        canonicalPath="/upcoming-conference"
+      />
       <ConferenceNav />
       <div className='min-h-screen  bg-blue-100 '>
         {/* Simple gradient background */}

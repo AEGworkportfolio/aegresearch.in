@@ -53,7 +53,8 @@ export default function FlowChart() {
     }, 800);
     
     return () => clearInterval(timer);
-  }, [animationComplete, hasStarted.current, isMobile]);
+  }, [animationComplete, isMobile]);
+
 
   // Auto-restart logic with countdown
   useEffect(() => {
@@ -121,16 +122,8 @@ export default function FlowChart() {
     return currentStep >= (connectorSteps[connectorIndex] || 0);
   };
 
-  const manualRestart = () => {
-    // Clear any existing timers
-    if (restartTimer.current) clearTimeout(restartTimer.current);
-    if (countdownTimer.current) clearInterval(countdownTimer.current);
-    
-    setCurrentStep(0);
-    setAnimationComplete(false);
-    setCountdown(0);
-    hasStarted.current = true;
-  };
+
+
 
   const getCurrentStepText = () => {
     if (isMobile) {

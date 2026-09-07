@@ -1,14 +1,36 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import NewFooter from '../../../common/NewFooter'; // Assuming you have a footer component
+import ConferenceNav from '../../../common/ConferenceNav';
+import SEO from '../../../common/SEO';
 
-const ConferenceList = () => {
+const ConferenceList = ({ isEmbedded = false }) => {
   const [activeTab, setActiveTab] = useState('attend');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <>
-      <div className='min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 py-8 px-4 sm:px-6 lg:px-8'>
+      {!isEmbedded && (
+        <SEO
+          title="Conference Hub | Attend & Organize Scientific Conferences in Bhopal"
+          description="Attend, organize or join premier scientific conferences with Assurance Education Group in Bhopal. Support for research paper publication, proceedings and academic-industry collaboration. Call +91 6268558700."
+          canonicalPath="/conference-list"
+          keywords={[
+            "scientific conferences Bhopal",
+            "organize a conference",
+            "conference proceedings publication",
+            "research paper publication",
+            "sci paper publication",
+            "aegresearch"
+          ]}
+          breadcrumbs={[
+            { name: "Home", path: "/" },
+            { name: "Conference Hub", path: "/conference-list" }
+          ]}
+        />
+      )}
+      {!isEmbedded && <ConferenceNav />}
+      <div className={`bg-gradient-to-br from-gray-50 to-blue-50 pb-8 px-4 sm:px-6 lg:px-8 ${isEmbedded ? 'pt-8' : 'min-h-screen pt-28'}`}>
         <div className='max-w-7xl mx-auto'>
           <div className='text-center mb-12'>
             <h1 className='text-4xl font-extrabold text-gray-900 sm:text-5xl'>
@@ -72,7 +94,7 @@ const ConferenceList = () => {
                 </li> */}
                   <li>
                     <Link
-                      to='/PlanScientificPage'
+                      to='/plan-scientific-page'
                       className='flex items-center py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors'
                     >
                       <svg
@@ -92,7 +114,7 @@ const ConferenceList = () => {
                   </li>
                   <li>
                     <Link
-                      to='/Sponsor'
+                      to='/sponsor'
                       className='flex items-center py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors'
                     >
                       <svg
@@ -108,7 +130,7 @@ const ConferenceList = () => {
                   </li>
                   <li>
                     <Link
-                      to='/conferenceAward'
+                      to='/conference-award'
                       className='flex items-center py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors'
                     >
                       <svg
@@ -128,7 +150,7 @@ const ConferenceList = () => {
                   </li>
                   <li>
                     <Link
-                      to='/Workshop'
+                      to='/workshop'
                       className='flex items-center py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors'
                     >
                       <svg

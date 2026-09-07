@@ -11,6 +11,7 @@ import Ach10 from '../../../../assets/images/achivements/ach10.jpg';
 import Ach11 from '../../../../assets/images/achivements/ach11.jpg';
 import Ach12 from '../../../../assets/images/achivements/ach12.jpg';
 import Ach13 from '../../../../assets/images/achivements/ach13.jpg';
+import SEO from '../../../common/SEO';
 
 // Achievements data
 const achievementsData = [
@@ -48,7 +49,7 @@ const AchievementCard = ({ title, imgSrc, link }) => {
         >
           <img
             src={imgSrc}
-            alt={title}
+            alt={title ? `${title} - AEG Research Achievement` : 'Assurance Education Group (AEG Research) Achievement'}
             className='w-72 h-80 rounded-md object-cover' // Consistent width and height for all images
           />
           {title && (
@@ -61,7 +62,7 @@ const AchievementCard = ({ title, imgSrc, link }) => {
         <div className='flex flex-col justify-center items-center'>
           <img
             src={imgSrc}
-            alt={title}
+            alt={title ? `${title} - AEG Research Achievement` : 'Assurance Education Group (AEG Research) Achievement'}
             className='w-72 h-80 rounded-md object-cover' // Consistent width and height for all images
           />
           {title && (
@@ -75,13 +76,26 @@ const AchievementCard = ({ title, imgSrc, link }) => {
   );
 };
 
-const Achievements = () => {
+const Achievements = ({ embedded = false }) => {
+  const Heading = embedded ? 'h2' : 'h1';
   return (
     <div className='py-8'>
+      {!embedded && (
+        <SEO
+          title="Our Achievements"
+          description="Discover ResearchLens accomplishments, publication papers, NIT and AIIMS recognition, renewable energy developments, and engineering innovations."
+          keywords={["research achievements", "sci research paper", "research paper publication", "nit council recognition", "aiims bhopal recognition", "aegresearch"]}
+          canonicalPath="/achievements"
+          breadcrumbs={[
+            { name: "Home", path: "/" },
+            { name: "Achievements", path: "/achievements" }
+          ]}
+        />
+      )}
       {/* Centered Heading */}
-      <h1 className='text-center text-4xl font-bold text-gray-800 mb-8'>
+      <Heading className='text-center text-4xl font-bold text-gray-800 mb-8'>
         Our Achievements
-      </h1>
+      </Heading>
 
       {/* Achievements Scroll Menu */}
       <div className='flex justify-start items-center overflow-x-auto snap-x snap-mandatory space-x-4 pb-4'>

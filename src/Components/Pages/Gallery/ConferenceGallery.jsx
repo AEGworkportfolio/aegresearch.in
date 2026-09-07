@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Grid, Layout } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import LazyImage from '../../common/LazyImage';
+import SEO from '../../common/SEO';
 
 // Import optimized images
 import M1_1 from '../../../assets/images/optimized/events/Conference-2024/M1_ (1)_optimized.jpg';
 import M1_2 from '../../../assets/images/optimized/events/Conference-2024/M1_ (20)_optimized.jpg';
-import M1_3 from '../../../assets/images/optimized/events/Conference-2024/M1_ (14)_optimized.jpg';
 import M1_4 from '../../../assets/images/optimized/events/Conference-2024/M1_ (12)_optimized.jpg';
 import M1_5 from '../../../assets/images/optimized/events/Conference-2024/M1_ (15)_optimized.jpg';
 import M1_6 from '../../../assets/images/optimized/events/Conference-2024/M1_ (16)_optimized.jpg';
@@ -268,35 +268,37 @@ const galleryImages = [
 const ConferenceGallery = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
-  const [viewMode, setViewMode] = useState('grid');
+
 
   const handleImageClick = image => {
     setSelectedImage(image);
     setIsModalOpen(true);
-    setViewMode('slideshow');
   };
 
-  const handleNextImage = () => {
+
+  const handleNextImage = React.useCallback(() => {
+    if (!selectedImage) return;
     const currentIndex = galleryImages.findIndex(
       img => img.id === selectedImage.id
     );
     const nextIndex = (currentIndex + 1) % galleryImages.length;
     setSelectedImage(galleryImages[nextIndex]);
-  };
+  }, [selectedImage]);
 
-  const handlePrevImage = () => {
+  const handlePrevImage = React.useCallback(() => {
+    if (!selectedImage) return;
     const currentIndex = galleryImages.findIndex(
       img => img.id === selectedImage.id
     );
     const prevIndex =
       (currentIndex - 1 + galleryImages.length) % galleryImages.length;
     setSelectedImage(galleryImages[prevIndex]);
-  };
+  }, [selectedImage]);
 
-  const handleCloseModal = () => {
+  const handleCloseModal = React.useCallback(() => {
     setIsModalOpen(false);
     setSelectedImage(null);
-  };
+  }, []);
 
   // Handle keyboard navigation
   React.useEffect(() => {
@@ -322,10 +324,17 @@ const ConferenceGallery = () => {
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [isModalOpen]);
+  }, [isModalOpen, handleCloseModal, handleNextImage, handlePrevImage]);
+
 
   return (
     <>
+      <SEO 
+        title="Conference Gallery & Event Highlights | Assurance Education Group Bhopal"
+        description="Explore photos and highlights from international conferences and seminars hosted by Assurance Education Group in Bhopal. Call +91 6268558700."
+        canonicalPath="/conference-gallery"
+        keywords="conference gallery, academic event photos, Bhopal conference highlights, thesis writing, research paper publication, aegresearch"
+      />
       <ConferenceNav />
       <div className='min-h-screen bg-gradient-to-br pt-8'>
         <div className='max-w-full px-4 sm:px-6 lg:px-8 mt-20'>
@@ -360,7 +369,7 @@ const ConferenceGallery = () => {
                 <div className='relative w- h-52 flex flex-col items-center justify-center'>
                   <LazyImage
                     src={image.thumbnail}
-                    alt={image.title}
+                    alt={`${image.title} - ${image.description} - AEG Research Conference Gallery Bhopal`}
                     className='max-h-[85vh] h-80 w-auto object-contain rounded-xl shadow-2xl'
                     style={{
                       maxWidth: 'min(95vw, 1200px)',
@@ -449,7 +458,7 @@ const ConferenceGallery = () => {
               <div className='flex-1 flex items-center  w-screen h-52 justify-center'>
                 <LazyImage
                   src={selectedImage.full}
-                  alt={selectedImage.title}
+                  alt={`${selectedImage.title} - ${selectedImage.description} - AEG Research Conference Gallery Bhopal`}
                   className='max-h-[85vh] w-auto object-contain rounded-xl shadow-2xl'
                   style={{
                     maxWidth: 'min(95vw, 1200px)',

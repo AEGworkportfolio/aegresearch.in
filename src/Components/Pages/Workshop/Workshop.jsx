@@ -13,9 +13,9 @@ import workshop9 from '../assets/images/events/Workshop 2023/workshop9.jpg';
 import workshop11 from '../assets/images/events/Workshop 2023/workshop11.jpg';
 import workshop20 from '../assets/images/events/Workshop 2023/workshop20.JPG';
 import workshop21 from '../assets/images/events/Workshop 2023/workshop21.JPG';
-import RegisterConference from './RegisterConference';
 
 // Animation variants for framer-motion
+
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
@@ -73,18 +73,54 @@ const Workshop = () => {
           animate='animate'
         >
           {[
-            { src: workshop1, alt: 'React Basics' },
-            { src: workshop2, alt: 'State and Props' },
-            { src: workshop3, alt: 'React Hooks' },
-            { src: workshop4, alt: 'React Router' },
-            { src: workshop5, alt: 'Project Building' },
-            { src: workshop6, alt: 'React Hooks' },
-            { src: workshop7, alt: 'React Hooks' },
-            { src: workshop8, alt: 'React Hooks' },
-            { src: workshop9, alt: 'React Hooks' },
-            { src: workshop11, alt: 'React Hooks' },
-            { src: workshop20, alt: 'React Hooks' },
-            { src: workshop21, alt: 'React Hooks' },
+            {
+              src: workshop1,
+              alt: 'AEG Research Workshop - Hands-on Research Methodology Session in Bhopal',
+            },
+            {
+              src: workshop2,
+              alt: 'AEG Research Workshop - Data Analysis & Technical Setup Session',
+            },
+            {
+              src: workshop3,
+              alt: 'AEG Research Workshop - Experimental & Simulation Guidance',
+            },
+            {
+              src: workshop4,
+              alt: 'AEG Research Workshop - Thesis & Paper Writing Interactive Session',
+            },
+            {
+              src: workshop5,
+              alt: 'AEG Research Workshop - SCI Paper Publication Guidance',
+            },
+            {
+              src: workshop6,
+              alt: 'AEG Research Workshop - Practical Research Tools Training',
+            },
+            {
+              src: workshop7,
+              alt: 'AEG Research Workshop - Research Setup & Fabrication Demo',
+            },
+            {
+              src: workshop8,
+              alt: 'AEG Research Workshop - Academic Research Presentation Training',
+            },
+            {
+              src: workshop9,
+              alt: 'AEG Research Workshop - Advanced Simulation Techniques',
+            },
+            {
+              src: workshop11,
+              alt: 'AEG Research Workshop - Experimental Laboratory Practice',
+            },
+            {
+              src: workshop20,
+              alt: 'AEG Research Workshop - Researcher Collaboration Session',
+            },
+            {
+              src: workshop21,
+              alt: 'AEG Research Workshop - Technical Writing & Citation Training',
+            },
           ].map((workshop, index) => (
             <motion.li
               key={index}

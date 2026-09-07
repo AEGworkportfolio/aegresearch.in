@@ -79,7 +79,7 @@ const Guidline = () => {
           <p className='venue-name'>
             VIDHYAPEETH INSTITUTE OF SCIENCE AND TECHNOLOGY
           </p>
-          <img src={Vidhya} alt='Vidhya Institute' className='venue-image' />
+          <img src={Vidhya} alt='Vidhyapeeth Institute of Science and Technology Bhopal - AEG Research Conference Venue' className='venue-image' />
           <p className='address'>
             Near New SOS Balgram, Sahara Bypass, Raisen Road Bhopal, MP, INDIA
           </p>

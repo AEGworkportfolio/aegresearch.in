@@ -126,7 +126,7 @@ const NewContactForm = () => {
             <div className='contact-details'>
               <p> Address:329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh </p>
               <p>Pin No.:462022</p>
-              <p>Email: aegconsultancyservices@gmail.com</p>
+              <p>Email: aeggrouphelpdesk@gmail.com</p>
               <p>Contact No.: 6268558700</p>
             </div>
           </div>

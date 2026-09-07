@@ -62,7 +62,7 @@ const Comeon = () => {
         <nav className='w-full'>
           <div className='container1 mx-auto flex justify-between items-center px-4 py-2'>
             <Link to='' className='brand-link text-lg font-bold text-white'>
-              <img src={AEGLogo} alt='Logo' />
+              <img src={AEGLogo} alt='Assurance Education Group (AEG Research) Logo - Bhopal' />
             </Link>
             <button className='hamburger' onClick={toggleMobileMenu}>
               &#9776;
@@ -90,7 +90,7 @@ const Comeon = () => {
               </li>
               <li>
                 <button>
-                  <Link to='/Conference'>
+                  <Link to='/conference-home'>
                     Conference<sup className='new-badge'>New</sup>
                   </Link>
                 </button>

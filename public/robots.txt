@@ -1,3 +1,13 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Utility / form routes with no standalone SEO value
+Disallow: /iframe
+Disallow: /contact-form
+Disallow: /submit-proposal-form
+Disallow: /home-services-section
+Disallow: /contact-section
+
+Host: https://aegresearch.in
+Sitemap: https://aegresearch.in/sitemap.xml

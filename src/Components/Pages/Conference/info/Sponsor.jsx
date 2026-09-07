@@ -1,19 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Building2,
-  Users,
-  BadgeCheck,
-  ExternalLink,
   X,
   ChevronRight,
   Star,
   BookText,
-  GraduationCap,
   Award,
   BookOpen,
   FileText,
   BookMarked,
 } from 'lucide-react';
+import ConferenceNav from '../../../common/ConferenceNav';
+import NewFooter from '../../../common/NewFooter';
+import SEO from '../../../common/SEO';
 
 const Sponsor = () => {
   const [selectedItem, setSelectedItem] = useState(null);
@@ -95,7 +93,15 @@ const Sponsor = () => {
   ];
 
   return (
-    <div className='min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50'>
+    <>
+      <SEO
+        title="Conference Sponsors & Publication Partners | Assurance Education Group Bhopal"
+        description="Discover Scopus, UGC CARE, and book publishing partners of Assurance Education Group for research paper publication in Bhopal. Call +91 6268558700."
+        canonicalPath="/sponsor"
+        keywords="conference sponsors, publication support, sci research paper, research paper publication, sci paper publication, thesis writing, Bhopal education group, aegresearch"
+      />
+      <ConferenceNav />
+      <div className='min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 pt-24'>
       {/* Hero Section */}
       <div className='relative overflow-hidden bg-gradient-to-r from-purple-900 via-pink-700 to-blue-600 text-white py-20'>
         {animateStars.map(star => (
@@ -114,7 +120,7 @@ const Sponsor = () => {
         <div className='max-w-7xl mx-auto px-4'>
           <div className='relative z-10'>
             <h1 className='text-5xl font-bold mb-6 animate-glow text-center'>
-              Sponsors
+              Conference Sponsors &amp; Publication Partners
             </h1>
             <div className='w-full animate-slide-up'>
               <p className='text-lg leading-relaxed text-justify'>
@@ -147,9 +153,9 @@ const Sponsor = () => {
       {/* Publications Grid */}
       <div className='max-w-7xl mx-auto px-4 py-16'>
         <div className='relative z-10 mb-10 flex flex-col items-center'>
-          <h1 className='text-5xl font-bold mb-6 animate-glow text-center'>
+          <h2 className='text-5xl font-bold mb-6 animate-glow text-center'>
             Publication Support
-          </h1>
+          </h2>
           <div className='w-full space-y-6 text-lg animate-slide-up'>
             <p className='leading-relaxed text-justify'>
               Our Publication Support Services help researchers publish their
@@ -312,9 +318,12 @@ const Sponsor = () => {
           50% {
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
           }
-        }
       `}</style>
-    </div>
+      </div>
+      <div className='w-screen'>
+        <NewFooter />
+      </div>
+    </>
   );
 };
 

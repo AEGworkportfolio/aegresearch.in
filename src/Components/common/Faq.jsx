@@ -1,10 +1,33 @@
 // FaqPage.js
 import React, { useState } from 'react';
+import ConferenceNav from './ConferenceNav';
+import NewFooter from './NewFooter';
+import SEO from './SEO';
 
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   const faqs = [
+    {
+      question: 'Which is the best thesis writing service in Bhopal?',
+      answer:
+        'Assurance Education Group (ResearchLens / aegresearch) is a leading thesis writing service in Bhopal, offering end-to-end support from topic selection and research methodology to writing, editing, plagiarism checks and viva preparation. Call +91 6268558700 to discuss your requirements.',
+    },
+    {
+      question: 'Do you help with paper writing and SCI research paper preparation?',
+      answer:
+        'Yes. We provide complete paper writing support including manuscript drafting, formatting to journal guidelines, technical editing and preparation of SCI research papers for submission to reputed indexed journals.',
+    },
+    {
+      question: 'Can you assist with research paper publication in SCI and Scopus journals?',
+      answer:
+        'We guide authors through the full research paper publication process - journal selection, manuscript preparation, submission, responding to reviewer comments and revisions - for SCI paper publication and Scopus paper publication.',
+    },
+    {
+      question: 'How long does thesis writing and paper publication take?',
+      answer:
+        'A thesis typically takes 4 to 12 weeks depending on scope and revisions. SCI and Scopus paper publication timelines depend on the target journal, usually ranging from a few weeks to several months for peer review.',
+    },
     {
       question: 'What is the AIC-RAETHM 2025 Conference?',
       answer:
@@ -36,7 +59,7 @@ const Faq = () => {
     {
       question: 'How can I contact the organizers?',
       answer:
-        'You can contact the organizers through the contact form on our website or by emailing us at assuranceeducationalgrp@gmail.com.',
+        'You can contact us through the contact form on our website, by emailing aeggrouphelpdesk@gmail.com, or by calling +91 6268558700.',
     },
   ];
 
@@ -44,8 +67,34 @@ const Faq = () => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
-    <div className='min-h-screen bg-gray-100 flex flex-col items-center justify-center p-6'>
+    <>
+      <SEO
+        title="Frequently Asked Questions | Thesis & Paper Writing Services Bhopal"
+        description="Find answers to common questions about thesis writing, sci research paper publication, and conference registration with Assurance Education Group in Bhopal. Call +91 6268558700."
+        canonicalPath="/faq"
+        keywords="thesis writing FAQ, research paper publication FAQ, sci paper publication Bhopal, best thesis writing services in Bhopal, aegresearch"
+        schemaData={faqSchema}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'FAQ', path: '/faq' }
+        ]}
+      />
+      <ConferenceNav />
+      <div className='min-h-screen bg-gray-100 flex flex-col items-center justify-center pt-28 pb-8 px-6'>
       <h1 className='text-4xl font-bold text-center mb-8'>
         Frequently Asked Questions
       </h1>
@@ -67,6 +116,10 @@ const Faq = () => {
         ))}
       </div>
     </div>
+    <div className='w-screen'>
+      <NewFooter />
+    </div>
+  </>
   );
 };
 

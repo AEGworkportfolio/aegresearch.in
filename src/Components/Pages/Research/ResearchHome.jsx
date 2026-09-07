@@ -7,24 +7,24 @@ import Clients from '../Clients/Client';
 import HomeSlider from '../../Slider/Researchslider/HomeSlider';
 import NewContactForm from '../../Forms/NewContactForm';
 import NewFooter from '../../common/NewFooter';
+import SEO from '../../common/SEO';
 
 const ResearchHome = () => {
-  const [isSticky, setIsSticky] = useState(false);
   const [showNav, setShowNav] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isHighlighted] = useState(true);
   const prevScrollY = useRef(0);
+
   const HomeRef = useRef(null);
   const aboutRef = useRef(null);
   const achievementsRef = useRef(null);
   const contactRef = useRef(null);
   const location = useLocation();
-  const [isHighlighted, setIsHighlighted] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      setIsSticky(currentScrollY > 40);
       setShowNav(
         currentScrollY <= 100 || currentScrollY <= prevScrollY.current
       );
@@ -50,22 +50,15 @@ const ResearchHome = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  const selectItem = element => {
-    document.querySelectorAll('.selected').forEach(item => {
-      item.classList.remove('selected');
-    });
-    element.classList.add('selected');
-  };
-
-  const selectBox = element => {
-    document.querySelectorAll('.selected-box').forEach(item => {
-      item.classList.remove('selected-box');
-    });
-    element.classList.add('selected-box');
-  };
 
   return (
     <div className='min-h-screen w-full'>
+      <SEO 
+        title="Research Paper Publication & Thesis Writing Services in Bhopal | AEG Research"
+        description="Assurance Education Group (AEG Research) provides premier thesis writing, paper writing, sci research paper guidance, and sci paper publication services in Bhopal. Call +91 6268558700."
+        keywords="best thesis writing services in Bhopal, thesis writing, paper writing, sci research paper, research paper publication, sci paper publication, aegresearch, Assurance Education Group"
+        canonicalPath="/research-home"
+      />
       {/* Header - Always visible with white background */}
       <header className={`fixed top-0 w-full z-50 bg-white shadow-md transition-all duration-300 ease-in-out ${showNav ? 'translate-y-0' : '-translate-y-full'}`}>
         <nav className='w-full'>
@@ -73,7 +66,7 @@ const ResearchHome = () => {
             <Link to='' className='flex-shrink-0'>
               <img
                 src={AEGLogo}
-                alt='AEG Logo'
+                alt='Assurance Education Group (AEG Research) Logo - Bhopal'
                 className='h-16 w-32 sm:h-20 sm:w-40 lg:h-16 lg:w-32 xl:h-20 xl:w-40 2xl:h-24 2xl:w-48 rounded-2xl ml-0 sm:ml-4 lg:ml-4 xl:ml-8 2xl:ml-12'
               />
             </Link>
@@ -170,7 +163,7 @@ const ResearchHome = () => {
         </div>
 
         <div ref={achievementsRef} id='achievements'>
-          <Achievements />
+          <Achievements embedded />
         </div>
 
         <Clients />

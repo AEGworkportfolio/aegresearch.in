@@ -1,5 +1,9 @@
 import React from 'react';
 import '../../style/legacy/Services.css'; // External CSS for styling
+import GenericResearchNav from '../Research/GenericResearchNav';
+import NewFooter from '../../common/NewFooter';
+import SEO from '../../common/SEO';
+
 // Importing images
 import services1 from '../../../assets/images/services/img6.jpg';
 import services2 from '../../../assets/images/services/img5.jpg';
@@ -25,7 +29,24 @@ const Services = () => {
 
   return (
     <>
-      <div className='services-container'>
+      <SEO 
+        title="Thesis Writing & Paper Writing Services"
+        description="Assurance Education Group (ResearchLens) provides thesis writing, paper writing, SCI research paper support, research paper publication, and SCI paper publication in Bhopal."
+        keywords={[
+          "best thesis writing services in Bhopal",
+          "thesis writing",
+          "paper writing",
+          "sci research paper",
+          "research paper publication",
+          "sci paper publication",
+          "aegresearch",
+          "Assurance Education Group"
+        ]}
+        canonicalPath="/services"
+      />
+
+      <GenericResearchNav />
+      <div className='services-container pt-24 min-h-screen'>
         {/* Hero Section */}
         <section className='hero'>
           <h1>Our Services</h1>
@@ -46,7 +67,7 @@ const Services = () => {
               <div className='image-container'>
                 <img
                   src={service.image}
-                  alt={service.title}
+                  alt={`${service.title} - AEG Research Services in Bhopal`}
                   className='service-image'
                 />
               </div>
@@ -57,6 +78,7 @@ const Services = () => {
         </section>
         {/* Back to AEG button with highlight effect */}
       </div>
+      <NewFooter />
     </>
   );
 };

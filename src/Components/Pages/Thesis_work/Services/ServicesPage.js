@@ -168,7 +168,7 @@ const ServicesPage = ({
                     <div className="relative h-40 overflow-hidden">
                       <img
                         src={service.image}
-                        alt={service.title}
+                        alt={`${service.title} - AEG Research Thesis Writing Services in Bhopal`}
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                       />
                       
@@ -287,7 +287,7 @@ const ServicesPage = ({
             <div className="relative h-64 md:h-80">
               <img
                 src={pages[currentIndex].image}
-                alt={pages[currentIndex].title}
+                alt={`${pages[currentIndex].title} - Assurance Education Group Bhopal`}
                 className="w-full h-full object-cover"
               />
               

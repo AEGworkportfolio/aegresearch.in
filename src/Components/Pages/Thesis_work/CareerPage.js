@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import SEO from "../../common/SEO";
 
 const CareerPage = () => {
   const [formData, setFormData] = useState({
@@ -35,6 +36,12 @@ const CareerPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-50 font-sans">
+      <SEO 
+        title="Careers & Job Openings"
+        description="Join our team at AEG Group. Explore job openings, career growth opportunities, and submit your resume or CV directly online."
+        keywords={["careers at aeg", "job opportunities", "academic jobs", "engineering roles", "hiring research assistance"]}
+        canonicalPath="/thesis-career-page"
+      />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
         <div className="container mx-auto px-6 text-center">
@@ -206,11 +213,12 @@ const CareerPage = () => {
             <div className="mt-8 text-center">
               <p className="text-gray-600">Or WhatsApp us at</p>
               <a
-                href="https://wa.me/9229285100"
+                href="https://wa.me/916268558700"
                 className="inline-flex items-center mt-3 px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
               >
-                <span className="mr-2">💬</span> 9229285100
+                <span className="mr-2">💬</span> 6268558700
               </a>
+
             </div>
           </div>
         </div>

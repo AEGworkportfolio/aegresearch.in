@@ -1,5 +1,6 @@
 import React from 'react';
-import styles from './Down.css';
+import './Down.css';
+
 
 const Down = () => {
   return (

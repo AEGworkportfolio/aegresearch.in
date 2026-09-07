@@ -162,7 +162,7 @@ const ContactForm = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-800">Email Address</h3>
-                  <p className="text-gray-600">aeggrouphelpdesk@gmail.com<br />assuranceeducationalgrp@gmail.com</p>
+                  <p className="text-gray-600">aeggrouphelpdesk@gmail.com<br />aegresearchlens@gmail.com</p>
                 </div>
               </div>
               
@@ -172,7 +172,7 @@ const ContactForm = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-800">Website</h3>
-                  <p className="text-gray-600">aegservices.in<br /></p>
+                  <a href="https://www.aegresearch.in" className="text-gray-600 hover:text-blue-600 cursor-pointer hover:underline">aegresearch.in<br /></a>
                 </div>
               </div>
             </div>

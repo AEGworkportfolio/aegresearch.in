@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaUser, FaEnvelope, FaPhone, FaBuilding } from 'react-icons/fa';
 
 // Animation variants for framer-motion
 const fadeInUp = {

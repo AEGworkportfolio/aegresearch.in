@@ -11,7 +11,7 @@ const AboutResearch = () => {
     >
       <div className='absolute inset-0 bg-black bg-opacity-60'></div>
       <div className='relative z-10 flex flex-col items-center text-center text-white p-6 md:p-12'>
-        <h1 className='text-4xl font-bold mb-6'>About Us</h1>
+        <h2 className='text-4xl font-bold mb-6'>About Us</h2>
 
         <div className='flex flex-col md:flex-row items-center justify-between max-w-5xl w-full bg-white bg-opacity-10 p-6 rounded-lg shadow-lg'>
           {/* Left Section */}
@@ -35,7 +35,7 @@ const AboutResearch = () => {
               </strong>
             </p>
             <p className='font-semibold'>AEG Consultancy Services PVT. LTD.</p>
-            <Link to='/ContactForm'>
+            <Link to='/contact-form'>
               <button className='mt-4 px-6 py-2 bg-orange-500 hover:bg-orange-600 text-black font-bold rounded-full shadow-lg transition duration-300'>
                 Contact Us
               </button>

@@ -109,10 +109,10 @@ const HomeSlider = () => {
             >
               <div className='slide-overlay'></div>
               <div className='slide-text'>
-                <h1>{slide.text.heading}</h1>
+                <h2>{slide.text.heading}</h2>
                 <p>{slide.text.subheading}</p>
                 <button className='contact'>
-                  <Link to='/ContactForm'>Contact Us</Link>
+                  <Link to='/contact-form'>Contact Us</Link>
                 </button>
               </div>
             </div>

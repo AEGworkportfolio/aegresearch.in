@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
+import SEO from '../../common/SEO';
 
 const ThesisTools = () => {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+
+
+
 
   // Tool categories
   const categories = [
@@ -150,6 +154,12 @@ const tools = [
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      <SEO
+        title="Best Thesis Writing Tools & Research Implementation Services in Bhopal | Assurance Education Group"
+        description="Explore essential thesis writing, sci research paper implementation, MATLAB, SPSS, and paper writing tools curated by Assurance Education Group in Bhopal. Call +91 6268558700."
+        canonicalPath="/thesis-tools"
+        keywords="best thesis writing services in Bhopal, thesis writing, paper writing, sci research paper, research paper publication, sci paper publication, aegresearch, thesis tools"
+      />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <header className="text-center mb-12">
@@ -245,22 +255,22 @@ const tools = [
             <div className="bg-blue-50 p-5 rounded-lg">
               <h3 className="font-semibold text-lg mb-3">Code Repositories</h3>
               <p className="text-gray-600 text-sm mb-3">GitHub, GitLab, and Bitbucket for version control and collaboration.</p>
-              <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
+              <a href="#repositories" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
             </div>
             <div className="bg-green-50 p-5 rounded-lg">
               <h3 className="font-semibold text-lg mb-3">Data Analysis</h3>
               <p className="text-gray-600 text-sm mb-3">Python, R, and SPSS for statistical analysis and data processing.</p>
-              <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
+              <a href="#data-analysis" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
             </div>
             <div className="bg-yellow-50 p-5 rounded-lg">
               <h3 className="font-semibold text-lg mb-3">Visualization</h3>
               <p className="text-gray-600 text-sm mb-3">Tools for creating charts, graphs, and interactive dashboards.</p>
-              <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
+              <a href="#visualization" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
             </div>
             <div className="bg-purple-50 p-5 rounded-lg">
               <h3 className="font-semibold text-lg mb-3">Simulation</h3>
               <p className="text-gray-600 text-sm mb-3">Software for modeling complex systems and running simulations.</p>
-              <a href="#" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
+              <a href="#simulation" className="text-blue-600 text-sm font-medium hover:underline">Learn more</a>
             </div>
           </div>
         </div>
@@ -268,7 +278,7 @@ const tools = [
         {/* Footer */}
         <footer className="text-center text-gray-600 text-sm">
           <p>© 2025 Thesis Research Tools. Designed for academic success.</p>
-          <p className="mt-2">Need help with your thesis? <a href="#" className="text-blue-600 hover:underline">Contact our support team</a></p>
+          <p className="mt-2">Need help with your thesis? <a href="#support" className="text-blue-600 hover:underline">Contact our support team</a></p>
         </footer>
       </div>
     </div>

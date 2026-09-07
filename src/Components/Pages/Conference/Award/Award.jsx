@@ -51,7 +51,7 @@ const AwardPage = () => {
           >
             <img
               src={award.image}
-              alt={award.title}
+              alt={`${award.title} - Assurance Education Group Research Award`}
               className='w-full h-48 object-cover'
             />
             <div className='p-4'>

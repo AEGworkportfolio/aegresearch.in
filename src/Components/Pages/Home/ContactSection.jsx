@@ -55,7 +55,7 @@ const ContactSection = ({ typography = {} }) => {
                   Email
                 </div>
                 <div className={`${finalTypography.body} text-gray-600`}>
-                  aegconsultancyservices@gmail.com
+                  aeggrouphelpdesk@gmail.com
                 </div>
               </div>
             </div>

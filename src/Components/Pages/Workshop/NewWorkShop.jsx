@@ -4,11 +4,11 @@ import {
   Computer,
   ChevronLeft,
   ChevronRight,
-  Calendar,
-  Users,
-  Clock,
   CheckCircle,
 } from 'lucide-react';
+import ConferenceNav from '../../common/ConferenceNav';
+import NewFooter from '../../common/NewFooter';
+import SEO from '../../common/SEO';
 import workshop1 from '../../../assets/images/events/Workshop 2023/workshop1.jpg';
 import workshop2 from '../../../assets/images/events/Workshop 2023/workshop2.jpg';
 import workshop3 from '../../../assets/images/events/Workshop 2023/workshop3.jpg';
@@ -81,7 +81,7 @@ const WorkshopCard = ({
 
 const NewWorkshop = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoScrolling, setIsAutoScrolling] = useState(true);
+  const isAutoScrolling = true;
 
   const workshopImages = [
     {
@@ -155,7 +155,15 @@ const NewWorkshop = () => {
   };
 
   return (
-    <div className='min-h-screen bg-gradient-to-b from-gray-50 to-white'>
+    <>
+      <SEO
+        title="Research & Thesis Writing Workshops in Bhopal | Assurance Education Group"
+        description="Join research paper writing, sci paper publication, and thesis writing workshops by Assurance Education Group in Bhopal. Call +91 6268558700."
+        canonicalPath="/workshop"
+        keywords="thesis writing workshop Bhopal, sci research paper workshop, paper writing training, research paper publication, best thesis writing services in Bhopal, aegresearch"
+      />
+      <ConferenceNav />
+      <div className='min-h-screen bg-gradient-to-b from-gray-50 to-white pt-24'>
       {/* Hero Section */}
       <div className='bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-20'>
         <div className='max-w-5xl mx-auto'>
@@ -269,7 +277,7 @@ const NewWorkshop = () => {
                 <div key={index} className='w-1/3 p-1'>
                   <img
                     src={item.src}
-                    alt={item.title}
+                    alt={`AEG Research ${item.title} - ${item.session}`}
                     className='w-full h-auto rounded-lg'
                   />
                   <div className='mt-2 text-center'>
@@ -311,6 +319,10 @@ const NewWorkshop = () => {
         </div>
       </div>
     </div>
+    <div className='w-screen'>
+      <NewFooter />
+    </div>
+  </>
   );
 };
 

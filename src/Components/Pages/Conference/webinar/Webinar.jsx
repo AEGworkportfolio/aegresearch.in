@@ -1,15 +1,10 @@
 import React, { useState, useEffect } from 'react';
-// import NewHome from '../pages/Home';
 import ConferenceNav from '../../../common/ConferenceNav';
+import SEO from '../../../common/SEO';
 
 const Webinar = () => {
-  const [timeLeft, setTimeLeft] = useState({
-    hours: 23,
-    minutes: 59,
-    seconds: 59,
-  });
-
   const [isVisible, setIsVisible] = useState(false);
+
 
   useEffect(() => {
     setIsVisible(true);
@@ -17,6 +12,12 @@ const Webinar = () => {
 
   return (
     <>
+      <SEO 
+        title="Webinars & Online Seminars"
+        description="Join our upcoming webinars and interactive online sessions hosted by industry leaders and academic experts."
+        keywords={["webinars", "online seminars", "live sessions", "academic webinars"]}
+        canonicalPath="/webinar"
+      />
       <ConferenceNav />
       <div className='min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 flex items-center justify-center p-4'>
         <div

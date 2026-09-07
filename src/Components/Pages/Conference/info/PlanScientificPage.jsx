@@ -3,22 +3,20 @@ import { useNavigate } from 'react-router-dom';
 import Browser from '../../../../assets/Pdf/Browser(2025) .pdf';
 
 import {
-  FileText,
   Users,
   Calendar,
   Database,
   BookOpen,
-  Globe,
   MessagesSquare,
-  Calendar1,
   File,
 } from 'lucide-react';
 import ConferenceNav from '../../../common/ConferenceNav';
+import NewFooter from '../../../common/NewFooter';
+import SEO from '../../../common/SEO';
 
 const PlanScientificPage = () => {
-  const [activeSystem, setActiveSystem] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
-  const navigate = useNavigate(); // useNavigate ko initialize karein
+  const navigate = useNavigate();
 
   useEffect(() => {
     const checkMobile = () => {
@@ -47,7 +45,7 @@ const PlanScientificPage = () => {
       color: 'from-pink-400 to-pink-500',
     },
     {
-      icon: <Calendar1 className='w-4 h-4 sm:w-5 sm:h-5' />,
+      icon: <Calendar className='w-4 h-4 sm:w-5 sm:h-5' />,
       title: 'Scientific schedules & Agendas',
       color: 'from-cyan-400 to-cyan-500',
     },
@@ -65,9 +63,15 @@ const PlanScientificPage = () => {
 
   return (
     <>
+      <SEO 
+        title="Plan International Scientific Conference"
+        description="Collaborate with us to plan and organize international scientific conferences. Get access to Article Management, Schedules, Submissions and more systems."
+        keywords={["conference planning", "scientific conferences", "proposal submission", "conference organizer"]}
+        canonicalPath="/plan-scientific-page"
+      />
       <ConferenceNav />
-      <div className='min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 mt-16 to-blue-100'>
-        <div className='max-w-7xl mx-auto px-4 py-8 '>
+      <div className='min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 pt-28 pb-8 to-blue-100'>
+        <div className='max-w-7xl mx-auto px-4  '>
           {isMobile ? (
             <div className='flex flex-col items-center'>
               <div className='text-center mb-8'>
@@ -84,17 +88,24 @@ const PlanScientificPage = () => {
               </div>
 
               <div className='flex flex-wrap justify-center gap-4 mb-6'>
-                <button className='px-6 py-2 bg-red-600 text-white text-sm rounded-lg'>
+                <button
+                  onClick={() => navigate('/SubmitProposalForm')}
+                  className='px-6 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors'
+                >
                   Submit Proposal
                 </button>
-                <button className='px-6 py-2 bg-white text-sm text-black rounded-lg shadow'>
+                <a
+                  href={Browser}
+                  download='Browser(2025) .pdf'
+                  className='px-6 py-2 bg-white text-sm text-black rounded-lg shadow hover:bg-gray-50 transition-all'
+                >
                   Download Brochure
-                </button>
+                </a>
               </div>
 
-              <div className='w-full max-w-md'>
+              <div className='w-full max-w-md mx-auto'>
                 <div className='bg-white rounded-2xl shadow-lg p-4 mb-4 text-center'>
-                  <h3 className='text-lg font-semibold'>
+                  <h3 className='text-lg font-semibold text-slate-800'>
                     Scientific Conference Management Systems
                   </h3>
                 </div>
@@ -103,14 +114,14 @@ const PlanScientificPage = () => {
                   {systems.map((system, index) => (
                     <div
                       key={index}
-                      className='bg-white rounded-xl shadow p-3 flex flex-col items-center'
+                      className='bg-white rounded-xl shadow p-3 flex flex-col items-center hover:scale-[1.03] transition-transform duration-200'
                     >
                       <div
                         className={`w-8 h-8 rounded-full mb-2 flex items-center justify-center bg-gradient-to-r ${system.color} text-white`}
                       >
                         {system.icon}
                       </div>
-                      <h4 className='text-xs font-semibold text-center'>
+                      <h4 className='text-xs font-semibold text-center text-slate-700 leading-tight'>
                         {system.title}
                       </h4>
                     </div>
@@ -119,43 +130,46 @@ const PlanScientificPage = () => {
               </div>
             </div>
           ) : (
-            <div className='flex flex-col lg:flex-row items-center gap-12 mt-20'>
-              <div className='lg:w-1/2 space-y-8'>
-                <h1 className='text-5xl font-bold leading-tight'>
+            <div className='flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6 lg:gap-8 xl:gap-12 mt-12 lg:mt-20 w-full overflow-hidden lg:overflow-visible'>
+              <div className='w-full lg:w-[46%] xl:w-[48%] space-y-6 lg:space-y-8'>
+                <h1 className='text-3xl sm:text-4xl xl:text-5xl font-bold leading-tight text-slate-900'>
                   Plan{' '}
                   <span className='text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800'>
                     International Scientific Conferences
                   </span>
                 </h1>
-                <p className='text-xl text-gray-600 leading-relaxed'>
+                <p className='text-base sm:text-lg xl:text-xl text-gray-600 leading-relaxed'>
                   Transform your institution into a hub of scientific
                   excellence. Connect brilliant minds, share groundbreaking
                   research, and foster global collaboration.
                 </p>
-                <div className='flex gap-4 pt-4'>
+                <div className='flex flex-wrap gap-4 pt-4'>
                   {/* Submit Proposal Button */}
                   <button
-                    className='px-8 py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg font-semibold hover:scale-105 transition-transform'
-                    onClick={() => navigate('/SubmitProposalForm')} // yeh page ko navigate karega
+                    className='px-6 py-2.5 sm:px-8 sm:py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg font-semibold hover:scale-105 transition-transform shadow-md hover:shadow-lg'
+                    onClick={() => navigate('/SubmitProposalForm')}
                   >
                     Submit Proposal
                   </button>
 
                   {/* Download Brochure Button */}
                   <a
-                    href={Browser} // File should be in the 'public' folder
+                    href={Browser}
                     download='Browser(2025) .pdf'
-                    className='px-8 py-3 bg-white text-gray-700 rounded-lg font-semibold shadow-md hover:shadow-lg transition-all'
+                    className='px-6 py-2.5 sm:px-8 sm:py-3 bg-white text-gray-700 rounded-lg font-semibold shadow-md hover:shadow-lg transition-all hover:scale-105'
                   >
                     Download Brochure
                   </a>
                 </div>
               </div>
 
-              <div className='lg:w-1/2 relative'>
-                <div className='relative w-full aspect-square'>
-                  <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-white rounded-full shadow-xl flex items-center justify-center text-center p-4'>
-                    <h3 className='font-bold text-lg'>
+              <div className='w-full lg:w-[48%] relative flex justify-center items-center mt-8 lg:mt-0'>
+                <div
+                  className='relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[380px] xl:max-w-[460px] 2xl:max-w-[500px] scale-95 sm:scale-100 lg:scale-[0.9] xl:scale-95 2xl:scale-100 transition-all duration-300 origin-center'
+                  style={{ aspectRatio: '1/1' }}
+                >
+                  <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-36 h-36 xl:w-44 xl:h-44 bg-white rounded-full shadow-xl flex items-center justify-center text-center p-4 z-10 border border-slate-100'>
+                    <h3 className='font-bold text-sm xl:text-base text-slate-800 leading-snug'>
                       Scientific Conference Management Systems
                     </h3>
                   </div>
@@ -163,38 +177,28 @@ const PlanScientificPage = () => {
                   {systems.map((system, index) => {
                     const angle =
                       index * (360 / systems.length) * (Math.PI / 180);
-                    const radius = 180;
-                    const x = Math.cos(angle) * radius;
-                    const y = Math.sin(angle) * radius;
+                    const cosVal = (Math.cos(angle) * 34).toFixed(2);
+                    const sinVal = (Math.sin(angle) * 34).toFixed(2);
 
                     return (
                       <div
                         key={index}
-                        className='absolute transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 hover:scale-110'
+                        className='absolute transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 hover:scale-110 z-20'
                         style={{
-                          left: `calc(50% + ${x}px)`,
-                          top: `calc(50% + ${y}px)`,
+                          left: `calc(50% + ${cosVal}%)`,
+                          top: `calc(50% + ${sinVal}%)`,
                         }}
                       >
-                        <div className='w-32 bg-white rounded-xl shadow-lg p-4'>
+                        <div className='w-28 sm:w-32 bg-white rounded-xl shadow-lg p-2.5 sm:p-3 flex flex-col items-center text-center border border-slate-50'>
                           <div
-                            className={`w-12 h-12 rounded-full mb-2 flex items-center justify-center bg-gradient-to-r ${system.color} text-black`}
+                            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full mb-1.5 sm:mb-2 flex items-center justify-center bg-gradient-to-r ${system.color} text-white shadow-sm`}
                           >
                             {system.icon}
                           </div>
-                          <h4 className='text-sm font-semibold'>
+                          <h4 className='text-[10px] sm:text-xs font-semibold leading-tight text-slate-700'>
                             {system.title}
                           </h4>
                         </div>
-                        <div
-                          className='absolute top-1/2 left-1/2 -z-10 bg-gray-200'
-                          // style={{
-                          //   width: '2px',
-                          //   height: '80px',
-                          //   transform: `rotate(${(angle * 180 / Math.PI) + 180}deg)`,
-                          //   transformOrigin: 'top',
-                          // }}
-                        />
                       </div>
                     );
                   })}
@@ -203,6 +207,9 @@ const PlanScientificPage = () => {
             </div>
           )}
         </div>
+      </div>
+      <div className='w-screen'>
+        <NewFooter />
       </div>
     </>
   );

@@ -1,17 +1,19 @@
 import React from 'react';
 import '../../../style/legacy/Conference.css'; // Custom styles
 import ConferenceList from './ConferenceList';
-// import Workshop from '../../../../../src/Components/Workshop';
 import { Link } from 'react-router-dom';
 import ConferenceNav from '../../../common/ConferenceNav';
-// import ConferenceNav from '../../../common/ConferenceNav';
-// import Register from '../../../../../src/Components/Register';
-// import Notice from '../../../../../src/Components/Notice';
-// import Home from '../../../../../src/Components/Home';
+import SEO from '../../../common/SEO';
 
 const ConferenceHome = () => {
   return (
     <>
+      <SEO 
+        title="Conferences & Academic Events"
+        description="Explore upcoming international conferences, seminars, and academic events organized by AEG Research Solutions."
+        keywords={["academic conferences", "upcoming conferences", "seminars", "call for papers", "AEG Research Solutions"]}
+        canonicalPath="/conference-home"
+      />
       <ConferenceNav />
       <div>
         <div className='hero1'>
@@ -28,7 +30,7 @@ const ConferenceHome = () => {
               </p>
               <div className='btns'>
                 {/* <a href="#register" className="cta-btn1">Find a conference</a> */}
-                <Link to='/UpcomingConference'>
+                <Link to='/upcoming-conference'>
                   <button className='cta-btn1 register-button'>
                     Find a conference
                   </button>
@@ -37,7 +39,7 @@ const ConferenceHome = () => {
             </div>
           </section>
           {/* <Notice/> */}
-          <ConferenceList />
+          <ConferenceList isEmbedded={true} />
           {/* <Workshop/> */}
 
           {/* <Register/> */}

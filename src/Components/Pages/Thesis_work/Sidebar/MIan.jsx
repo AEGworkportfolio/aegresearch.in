@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Award, Settings, Users } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+
 import ResearchHubPage from '../ResearchHubPage';
 import AutoScrollSidebar from './Sidebar';
 

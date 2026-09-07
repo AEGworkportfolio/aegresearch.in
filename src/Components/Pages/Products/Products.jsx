@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import '../../style/legacy/Products.css'; // CSS for styling the cards
-// import Services from './Services';
+import GenericResearchNav from '../Research/GenericResearchNav';
+import NewFooter from '../../common/NewFooter';
+import SEO from '../../common/SEO';
 
 import img1 from '../../../assets/images/products/Natural Fiber/Areca Fiber Mat.jpg';
 import img2 from '../../../assets/images/products/Natural Fiber/Bamboo Fiber Mat.jpg';
@@ -19,17 +21,14 @@ import img12 from '../../../assets/images/products/Natural Fiber/White Fabric Pi
 const products = [
   {
     title: 'Areca Fiber Mat',
-    // category: "Civil Laboratory Equipment",
     img: img1,
   },
   {
-    title: 'Bamboo Fiber Mate.jpg',
-    // category: "Civil Laboratory Equipment",
+    title: 'Bamboo Fiber Mat',
     img: img2,
   },
   {
     title: 'Banana Fiber Mat',
-    // category: "Civil Laboratory Equipment",
     img: img3,
   },
   {
@@ -93,32 +92,40 @@ const cardVariants = {
 
 const Products = () => {
   return (
-    <div className='products-container'>
-      <h2 className='heading'>Our Products</h2>
-      <div className='grid-container'>
-        {products.map((product, index) => (
-          <motion.div
-            className='product-card'
-            key={index}
-            custom={index}
-            initial='hidden'
-            animate='visible'
-            variants={cardVariants}
-          >
-            <img
-              src={product.img}
-              alt={product.title}
-              className='product-image'
-            />
-            <div className='product-info'>
-              {/* <h4>{product.category}</h4> */}
-              <h3>{product.title}</h3>
-            </div>
-          </motion.div>
-        ))}
+    <>
+      <SEO 
+        title="Natural Fiber Mats & Lab Products"
+        description="Browse our range of high-quality products including Areca Fiber Mats, Bamboo Fiber Mats, Banana Fiber Mats, and lab materials."
+        keywords={["natural fiber mats", "civil lab equipment", "areca fiber mat", "bamboo fiber mat"]}
+        canonicalPath="/products"
+      />
+      <GenericResearchNav />
+      <div className='products-container pt-24 min-h-screen'>
+        <h1 className='heading pt-24 font-bold'>Our Products &ndash; Natural Fiber Mats &amp; Lab Equipment</h1>
+        <div className='grid-container'>
+          {products.map((product, index) => (
+            <motion.div
+              className='product-card'
+              key={index}
+              custom={index}
+              initial='hidden'
+              animate='visible'
+              variants={cardVariants}
+            >
+              <img
+                src={product.img}
+                alt={`${product.title} - Natural Fiber Research Product by AEG Research Bhopal`}
+                className='product-image'
+              />
+              <div className='product-info'>
+                <h3>{product.title}</h3>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
-      {/* <Services/> */}
-    </div>
+      <NewFooter />
+    </>
   );
 };
 

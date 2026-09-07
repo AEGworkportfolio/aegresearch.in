@@ -1,11 +1,7 @@
 import React from 'react';
 import '../../../../style/legacy/Pastconferecne.css'; // External CSS for styling
-import sheetal from '../../../../../assets/images/people/Dr. sheetal jain.jpg';
-import Sandeep from '../../../../../assets/images/people/Sandep jain.jpg';
-import Reliance from '../../../../../assets/images/people/Reliance jain.jpg';
-// import conference from './image/Conferece-menu.jpg';
 import ConferenceTrack from '../../core/ConferenceTrack';
-import Goyal from '../../../../../assets/images/people/Goyal.jpg';
+
 // import ImportDates from './ImportDates';
 // import Submission from './Submission';
 // import Down from './Downl';
@@ -24,10 +20,17 @@ import AboutUS from '../../../../Slider/PastConference/AboutUs';
 import Commitee from '../Commitee/Commitee';
 import ImportantDates from '../../info/ImportDates';
 import ConferenceRegisterForm from '../../../../Forms/ConferenceRegisterForm';
+import SEO from '../../../../common/SEO';
 
 const PastConference = () => {
   return (
     <>
+      <SEO 
+        title="AIC-RAETHM 2025 Annual Conference"
+        description="Review details of the Annual International Conference On Recent Advances in Engineering Technology, Healthcare & Management (AIC-RAETHM 2025) held on 10th & 11th Jan 2025."
+        keywords={["AIC-RAETHM 2025", "international conference bhopal", "Vidhyapeeth institute", "engineering technology healthcare and management"]}
+        canonicalPath="/past-conference"
+      />
       <ConferenceNav />
       <div className='conference-container mt-10'>
         {/* Hero Section */}

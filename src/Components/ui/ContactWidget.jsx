@@ -3,13 +3,14 @@ import PropTypes from 'prop-types';
 import { MessageCircle, Phone } from 'lucide-react';
 
 const ContactWidget = ({
-  whatsappNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '8319848891',
-  phoneNumber = process.env.REACT_APP_PHONE_NUMBER || '+918319848891',
-  whatsappMessage = 'Hello! I would like to get in touch.',
+  whatsappNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '6268558700',
+  phoneNumber = process.env.REACT_APP_PHONE_NUMBER || '+916268558700',
+  whatsappMessage = 'Hello! I would like to get in touch regarding thesis & paper research services.',
   className = '',
   showWhatsApp = true,
   showPhone = true,
 }) => {
+
   const [clicked, setClicked] = useState('');
 
   return (
@@ -81,12 +82,13 @@ ContactWidget.propTypes = {
 };
 
 ContactWidget.defaultProps = {
-  whatsappNumber: process.env.REACT_APP_WHATSAPP_NUMBER || '8319848891',
-  phoneNumber: process.env.REACT_APP_PHONE_NUMBER || '+918319848891',
-  whatsappMessage: 'Hello! I would like to get in touch.',
+  whatsappNumber: process.env.REACT_APP_WHATSAPP_NUMBER || '6268558700',
+  phoneNumber: process.env.REACT_APP_PHONE_NUMBER || '+916268558700',
+  whatsappMessage: 'Hello! I would like to get in touch regarding thesis & paper research services.',
   className: '',
   showWhatsApp: true,
   showPhone: true,
 };
+
 
 export default ContactWidget;

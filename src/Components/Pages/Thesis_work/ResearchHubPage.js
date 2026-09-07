@@ -1,21 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ServicesPage from '../Thesis_work/Services/ServicesPage';
-import CardData from '../Thesis_work/Book';
-import VerticalScrollingContent from '../Thesis_work/VerticalScrollingContent';
-import ThesisTools from '../Thesis_work/ThesisTools';
 import Book from '../Thesis_work/Book';
 import { FaPython, FaJava } from "react-icons/fa";
-import { SiGooglecolab, SiMatlab, SiAnsys } from "react-icons/si";
-import { MdOutlinePlagiarism } from "react-icons/md";
-import { BiBarChartSquare } from "react-icons/bi";
-import { TbMathFunction } from "react-icons/tb";
+import { SiGooglecolab, SiAnsys } from "react-icons/si";
 import { RiBarChartBoxLine } from "react-icons/ri";
 
+
+const tabs = ['Services', 'Thesis Work', 'Tools'];
+const SWITCH_INTERVAL = 30000;
+
 const ResearchHubPage = () => {
+
   const [activeTab, setActiveTab] = useState('Services');
   const [isAutoSwitching, setIsAutoSwitching] = useState(true);
-  const [switchInterval, setSwitchInterval] = useState(30000);
   const [shouldNavigateToTools, setShouldNavigateToTools] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [autoSwitchTimeout, setAutoSwitchTimeout] = useState(null);
@@ -23,7 +21,7 @@ const ResearchHubPage = () => {
   const [lastActivity, setLastActivity] = useState(Date.now());
   
   const containerRef = useRef(null);
-  const tabs = ['Services', 'Thesis Work', 'Tools'];
+
 
   // Sample tools data - in a real app, this would come from props or API
   const toolsData = [
@@ -147,7 +145,8 @@ const ResearchHubPage = () => {
       
       setAutoSwitchTimeout(timeout);
     }
-  }, [shouldNavigateToTools, userInteracting]);
+  }, [shouldNavigateToTools, userInteracting, autoSwitchTimeout]);
+
 
   // Auto-switching functionality - now considers user interaction
   useEffect(() => {
@@ -162,10 +161,11 @@ const ResearchHubPage = () => {
           return tabs[nextIndex];
         });
       }
-    }, switchInterval);
+    }, SWITCH_INTERVAL);
 
     return () => clearInterval(interval);
-  }, [isAutoSwitching, switchInterval, tabs, userInteracting]);
+  }, [isAutoSwitching, userInteracting]);
+
 
   // Handle manual tab click (pause auto-switching temporarily)
   const handleTabClick = (tabName) => {
@@ -211,10 +211,8 @@ const ResearchHubPage = () => {
     tool.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Get unique categories for filter
-  const categories = [...new Set(toolsData.map(tool => tool.category))];
-
   return (
+
     <div 
       className='min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 overflow-x-hidden'
       ref={containerRef}
@@ -430,7 +428,7 @@ const ResearchHubPage = () => {
                             {tool.category}
                           </span>
                           <Link 
-                            to="/tools-page" 
+                            to="/thesis-home" 
                             className="text-xs sm:text-sm font-medium text-blue-600 hover:text-blue-800 flex items-center"
                           >
                             Use Tool
