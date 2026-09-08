@@ -139,6 +139,14 @@ async function prerender() {
           const k = keyOf(el);
           if (k && managed.has(k)) head.removeChild(el);
         });
+
+        // Clean up dynamic widgets before saving static HTML snapshot so live domain initializes widget.js cleanly
+        document.querySelectorAll('.sk-ww-google-reviews').forEach((el) => {
+          el.innerHTML = '';
+        });
+        document.querySelectorAll('script[src*="sociablekit"]').forEach((el) => {
+          el.remove();
+        });
       });
 
       const html = await page.content();

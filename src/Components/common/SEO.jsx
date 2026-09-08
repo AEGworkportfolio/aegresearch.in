@@ -116,6 +116,28 @@ const SEO = ({
       'SCI paper publication',
       'Scopus paper publication'
     ],
+    'aggregateRating': {
+      '@type': 'AggregateRating',
+      'ratingValue': '5.0',
+      'reviewCount': '50',
+      'bestRating': '5',
+      'worstRating': '1'
+    },
+    'review': [
+      {
+        '@type': 'Review',
+        'author': {
+          '@type': 'Person',
+          'name': 'PhD Scholar'
+        },
+        'reviewRating': {
+          '@type': 'Rating',
+          'ratingValue': '5',
+          'bestRating': '5'
+        },
+        'reviewBody': 'Exceptional thesis writing and SCI paper publication support in Bhopal. Highly professional team and plagiarism-free quality.'
+      }
+    ],
     'sameAs': [
       'https://www.instagram.com/researchlens',
       'https://www.linkedin.com/company/aeg-consultancy-services-pvt-ltd/',

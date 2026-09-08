@@ -21,16 +21,17 @@ export default function FlowChart() {
   const [animationComplete, setAnimationComplete] = useState(false);
   const [countdown, setCountdown] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const hasStarted = useRef(false);
   const restartTimer = useRef(null);
   const countdownTimer = useRef(null);
 
   // Check if device is mobile
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      if (typeof window !== 'undefined') {
+        setIsMobile(window.innerWidth < 768);
+      }
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -38,10 +39,10 @@ export default function FlowChart() {
 
   // Main animation logic
   useEffect(() => {
-    if (animationComplete || !hasStarted.current) return;
-    
+    if (animationComplete) return;
+
     const timer = setInterval(() => {
-      setCurrentStep(prev => {
+      setCurrentStep((prev) => {
         const maxSteps = isMobile ? 4 : 9; // Mobile: 0-4 (5 steps), Desktop: 0-9 (10 steps)
         if (prev >= maxSteps) {
           setAnimationComplete(true);
@@ -51,19 +52,18 @@ export default function FlowChart() {
         return prev + 1;
       });
     }, 800);
-    
+
     return () => clearInterval(timer);
   }, [animationComplete, isMobile]);
-
 
   // Auto-restart logic with countdown
   useEffect(() => {
     if (animationComplete) {
       // Start 3-second countdown
       setCountdown(3);
-      
+
       countdownTimer.current = setInterval(() => {
-        setCountdown(prev => {
+        setCountdown((prev) => {
           if (prev <= 1) {
             clearInterval(countdownTimer.current);
             return 0;
@@ -77,7 +77,6 @@ export default function FlowChart() {
         setCurrentStep(0);
         setAnimationComplete(false);
         setCountdown(0);
-        hasStarted.current = true;
       }, 3000);
     }
 
@@ -86,17 +85,6 @@ export default function FlowChart() {
       if (countdownTimer.current) clearInterval(countdownTimer.current);
     };
   }, [animationComplete]);
-
-  // Initial start
-  useEffect(() => {
-    if (!hasStarted.current) {
-      hasStarted.current = true;
-      const initialTimer = setTimeout(() => {
-        // Animation will start automatically due to hasStarted.current = true
-      }, 500);
-      return () => clearTimeout(initialTimer);
-    }
-  }, []);
 
   // Desktop step visibility logic
   const getDesktopStepVisibility = (stepIndex) => {
