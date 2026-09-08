@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Disable automatic trailing slash redirects on directories (prevents 301 /route -> /route/)
+  DirectorySlash Off
+
+  # Prevent directory indexing
+  Options -Indexes
+
+  # Serve index.html inside route directory if requested path is a directory (e.g. /thesis-tools -> thesis-tools/index.html)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*)$ $1/index.html [L]
+
+  # Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Fallback to root index.html for single page app client-side routing
+  RewriteRule ^ index.html [L]
+</IfModule>

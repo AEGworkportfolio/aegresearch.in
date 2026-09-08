@@ -1,0 +1,88 @@
+# Assurance Education Group (AEG Research / ResearchLens) - Full Documentation
+
+> AEG Research (Assurance Education Group / AEG Consultancy Services Pvt. Ltd. / ResearchLens) is a leading provider of end-to-end academic research, thesis writing, SCI/Scopus paper publication, and technical simulation solutions in Bhopal, Madhya Pradesh, India.
+
+---
+
+## 1. Executive Summary & Company Profile
+
+- **Legal Entity Name**: AEG Consultancy Services Pvt. Ltd.
+- **Brand / Organization Name**: Assurance Education Group (AEG Research)
+- **Digital Research Platform**: ResearchLens (`https://aegresearch.in`)
+- **Primary Location**: 329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh 462022, India
+- **Primary Phone Contact**: +91 6268558700
+- **Email Contact**: aeggrouphelpdesk@gmail.com
+- **Official Domain**: https://aegresearch.in
+
+---
+
+## 2. Core Service Offerings
+
+### 2.1 Best Thesis Writing Services in Bhopal
+- **Target Audience**: PhD scholars, M.Tech candidates, M.S. researchers, and academic institutions across India.
+- **Coverage**: Computer Science (CS), Information Technology (IT), Mechanical Engineering, Civil Engineering, Electrical Engineering, Electronics & Communication (ECE), Biotechnology, and Management.
+- **Scope of Work**:
+  1. Topic Selection & Novelty Definition
+  2. Literature Review & Gap Analysis
+  3. Research Methodology & Mathematical Modeling
+  4. Simulation & Experimental Setup (MATLAB, ANSYS, Python, Java, SPSS, ETABS)
+  5. Plagiarism-Free Thesis Writing & Formatting (IEEE, APA, MLA, University Guidelines)
+  6. Thesis Defense & Viva Preparation Support
+
+### 2.2 Research Paper Publication Services (SCI, Scopus, Web of Science)
+- **Scope**:
+  - SCI (Science Citation Index) / SCIE Journal Guidance
+  - Scopus Indexed Journal Paper Writing & Publication
+  - Web of Science (WoS) & UGC CARE Listed Journal Submission
+  - International IEEE & Springer Conference Paper Preparation
+  - Journal Selection, Manuscript Formatting, Response to Reviewers, and Revision Support
+
+### 2.3 Experimental Setup Fabrication & Simulation Modeling
+- **Simulation Tools Supported**:
+  - MATLAB & Simulink (Signal processing, control systems, machine learning, power electronics)
+  - ANSYS & FEA (Finite element analysis, thermal analysis, structural design)
+  - Python & Data Analytics (Machine learning, deep learning, NLP, computer vision)
+  - SPSS & Minitab (Statistical hypothesis testing, ANOVA, qualitative & quantitative analysis)
+  - ETABS & STAAD.Pro (Structural engineering modeling & seismic analysis)
+- **Hardware & Experimental Setups**:
+  - Design, fabrication, and testing of physical experimental rigs for engineering researchers.
+
+### 2.4 Natural Fiber Products & Laboratory Equipment
+- **Products Offered**:
+  - Natural Fiber Composite Mats (Jute, Coir, Flax, Banana fiber reinforced composites)
+  - Specialty Bio-Material R&D Specimens
+  - Custom Experimental Rigs & Testing Apparatus
+
+### 2.5 International Scientific Conferences & Workshops
+- **Conference Organizing**: Organizing international scientific conferences in partnership with academic institutions.
+- **Proceedings & Awards**: Publishing digital conference proceedings, abstract books, and best paper awards.
+- **Workshops**: Conducting hands-on workshops for research methodology, technical writing, and software simulation.
+
+---
+
+## 3. Step-by-Step Research Methodology Workflow
+
+1. **Initial Scope & Literature Review**: Identifying research gaps and selecting novel research objectives.
+2. **Simulation & Implementation**: Developing working models in MATLAB, ANSYS, Python, or experimental rigs.
+3. **Drafting & Writing**: Writing clear, structured, plagiarism-free thesis or paper chapters.
+4. **Quality & Citation Audit**: Cross-checking references, formatting, and similarity index (Turnitin / iThenticate).
+5. **Submission & Revision**: Guiding journal submission and addressing peer review comments.
+
+---
+
+## 4. Key Performance Indicators & Statistics
+
+- **Total Research Projects Supported**: 1,200+
+- **SCI / Scopus Papers Published**: 500+
+- **Journal Acceptance Rate**: 98.4%
+- **Average Support Turnaround**: 14 Days
+- **Satisfaction Rate**: 99.2%
+
+---
+
+## 5. Contact & Support Information
+
+- **Phone / WhatsApp**: +91 6268558700
+- **Email**: aeggrouphelpdesk@gmail.com
+- **Office Location**: 329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh 462022, India
+- **Website**: https://aegresearch.in

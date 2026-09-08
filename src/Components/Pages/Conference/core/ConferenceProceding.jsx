@@ -99,7 +99,7 @@ const ConferenceProceedings = () => {
           title: "Abstract Book",
           description: "Compilation of all abstracts",
           pdfLink: "/proceedings/data2025/abstracts.pdf", 
-          paperLink: "/ConferencePapers"
+          paperLink: "/conference-papers"
         }
       }
     }
@@ -109,7 +109,7 @@ const ConferenceProceedings = () => {
 
   const handlePastConferencesClick = () => {
     // Navigate to past conferences route
-    window.location.href = '/PastConference';
+    window.location.href = '/past-conference';
     // Or if using React Router: navigate('/past-conferences');
   };
 

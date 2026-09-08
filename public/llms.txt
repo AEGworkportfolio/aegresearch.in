@@ -1,0 +1,34 @@
+# Assurance Education Group (AEG Research / ResearchLens)
+
+> AEG Research (Assurance Education Group) is a premier research consultancy, thesis writing, and academic publication organization based in Bhopal, Madhya Pradesh, India.
+
+## Organization Summary
+Assurance Education Group (operating as AEG Research, AEG Consultancy Services Pvt. Ltd., and ResearchLens) provides end-to-end support for PhD, M.Tech, and academic scholars. Services include thesis writing, paper writing, SCI research paper guidance, Scopus paper publication, experimental setup fabrication, and simulation modeling (MATLAB, ANSYS, Python, Java, SPSS).
+
+## Primary Services
+- [Best Thesis Writing Services in Bhopal](https://aegresearch.in/thesis-home): Comprehensive thesis writing, topic selection, literature review, methodology, and plagiarism-free drafting for PhD & M.Tech scholars.
+- [Research Paper Publication Services](https://aegresearch.in/research-home): SCI, Scopus, IEEE, Springer, and Web of Science paper writing, editing, formatting, and journal submission.
+- [Thesis & Research Implementation Tools](https://aegresearch.in/thesis-tools): Software tools, simulation environments, and data analysis support including MATLAB, ANSYS, Python, Java, SPSS, ETABS, and Minitab.
+- [Natural Fiber Products & Lab Equipment](https://aegresearch.in/products): Specialty research materials, composite fiber mats, and custom experimental laboratory setups.
+- [International Scientific Conferences](https://aegresearch.in/conference-home): Organizing international scientific conferences, proceedings publication, and workshop management.
+
+## Contact & Entity Information
+- **Organization Name**: Assurance Education Group (AEG Research)
+- **Legal Name**: AEG Consultancy Services Pvt. Ltd.
+- **Brand / Platform**: ResearchLens
+- **Phone**: +91 6268558700
+- **Email**: aeggrouphelpdesk@gmail.com
+- **Address**: 329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh 462022, India
+- **Primary Website**: https://aegresearch.in
+
+## Canonical Route Directory
+- Homepage: https://aegresearch.in/
+- Thesis Services: https://aegresearch.in/thesis-home
+- Publication Services: https://aegresearch.in/research-home
+- Research Tools: https://aegresearch.in/thesis-tools
+- Conferences: https://aegresearch.in/conference-home
+- Workshop: https://aegresearch.in/workshop
+- Products: https://aegresearch.in/products
+- Services Overview: https://aegresearch.in/services
+- Achievements: https://aegresearch.in/achievements
+- FAQ: https://aegresearch.in/faq

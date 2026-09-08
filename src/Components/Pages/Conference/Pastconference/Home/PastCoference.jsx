@@ -52,9 +52,9 @@ const PastConference = () => {
           </p>
           {/* <p>Join us for a day of insightful talks, networking, and innovation in technology.</p> */}
 
-          <Link to='/ConferenceProceding'>
-            <button className='register-button1'>Conference Proceeding</button>
-          </Link>
+          <Link to='/conference-proceding'>
+          <button className='proceedings-button'>Conference Proceedings</button>
+        </Link>
         </section>
 
         {/* Conference Details */}

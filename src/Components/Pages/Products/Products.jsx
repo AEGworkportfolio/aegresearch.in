@@ -91,13 +91,34 @@ const cardVariants = {
 };
 
 const Products = () => {
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Natural Fiber Research Products & Lab Equipment',
+    itemListElement: products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.title,
+        description: `Research grade ${product.title} for experimental testing and composite material development by Assurance Education Group Bhopal.`,
+        brand: { '@type': 'Brand', name: 'AEG Research' }
+      }
+    }))
+  };
+
   return (
     <>
       <SEO 
-        title="Natural Fiber Mats & Lab Products"
-        description="Browse our range of high-quality products including Areca Fiber Mats, Bamboo Fiber Mats, Banana Fiber Mats, and lab materials."
-        keywords={["natural fiber mats", "civil lab equipment", "areca fiber mat", "bamboo fiber mat"]}
+        title="Natural Fiber Mats & Research Lab Products | AEG Research Bhopal"
+        description="Explore research-grade natural fiber mats (Areca, Bamboo, Banana, Jute, Coir, Sisal) and specialized laboratory equipment by Assurance Education Group in Bhopal."
+        keywords={["natural fiber mats", "civil lab equipment", "areca fiber mat", "bamboo fiber mat", "jute mat", "AEG Research Bhopal"]}
         canonicalPath="/products"
+        schemaData={productSchema}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Products', path: '/products' }
+        ]}
       />
       <GenericResearchNav />
       <div className='products-container pt-24 min-h-screen'>

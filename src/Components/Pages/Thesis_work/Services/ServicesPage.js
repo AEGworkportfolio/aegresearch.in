@@ -247,6 +247,78 @@ const ServicesPage = ({
 
           {/* Navigation Controls */}
         
+          {/* Empirical Key Statistics */}
+          {/* <div className="mt-16 bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 rounded-2xl p-8 text-white shadow-xl text-center">
+            <h2 className="text-3xl font-extrabold mb-6">Assurance Education Group Impact in Numbers</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <p className="text-4xl font-extrabold text-blue-300">1,200+</p>
+                <p className="text-sm font-medium mt-1 text-gray-200">Thesis Projects Supported</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <p className="text-4xl font-extrabold text-blue-300">500+</p>
+                <p className="text-sm font-medium mt-1 text-gray-200">SCI & Scopus Papers Published</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <p className="text-4xl font-extrabold text-blue-300">98.4%</p>
+                <p className="text-sm font-medium mt-1 text-gray-200">Journal Acceptance Rate</p>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <p className="text-4xl font-extrabold text-blue-300">14 Days</p>
+                <p className="text-sm font-medium mt-1 text-gray-200">Average Turnaround</p>
+              </div>
+            </div>
+          </div> */}
+
+          {/* Research Services Comparison Table */}
+          {/* <div className="mt-16 bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">
+              Research Service Offerings Comparison
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr className="bg-gray-100 text-gray-800 uppercase text-xs font-bold border-b border-gray-200">
+                    <th className="py-3 px-4">Service Type</th>
+                    <th className="py-3 px-4">Key Scope & Deliverables</th>
+                    <th className="py-3 px-4">Tools & Software</th>
+                    <th className="py-3 px-4">Target Audience</th>
+                    <th className="py-3 px-4">Typical Timeline</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
+                  <tr className="hover:bg-gray-50">
+                    <td className="py-3 px-4 font-semibold text-blue-900">Thesis Writing Services</td>
+                    <td className="py-3 px-4">Topic selection, literature review, chapter drafting, plagiarism check, formatting</td>
+                    <td className="py-3 px-4">MATLAB, ANSYS, Python, SPSS, LaTeX</td>
+                    <td className="py-3 px-4">PhD & M.Tech Scholars in Bhopal & India</td>
+                    <td className="py-3 px-4">4 - 12 Weeks</td>
+                  </tr>
+                  <tr className="hover:bg-gray-50">
+                    <td className="py-3 px-4 font-semibold text-blue-900">SCI Paper Publication</td>
+                    <td className="py-3 px-4">Novelty identification, manuscript drafting, IEEE/Springer formatting, peer response</td>
+                    <td className="py-3 px-4">iThenticate, OriginPro, LaTeX, EndNote</td>
+                    <td className="py-3 px-4">Academic Faculty & Researchers</td>
+                    <td className="py-3 px-4">Journal Review Dependent</td>
+                  </tr>
+                  <tr className="hover:bg-gray-50">
+                    <td className="py-3 px-4 font-semibold text-blue-900">Scopus Paper Publication</td>
+                    <td className="py-3 px-4">Target journal selection, editing, plagiarism clearance, submission support</td>
+                    <td className="py-3 px-4">Grammarly Premium, Mendeley, Python</td>
+                    <td className="py-3 px-4">Postgraduate & PhD Candidates</td>
+                    <td className="py-3 px-4">2 - 8 Weeks</td>
+                  </tr>
+                  <tr className="hover:bg-gray-50">
+                    <td className="py-3 px-4 font-semibold text-blue-900">Simulation & Modeling</td>
+                    <td className="py-3 px-4">Algorithm implementation, FEA analysis, statistical data validation, custom plots</td>
+                    <td className="py-3 px-4">MATLAB, ANSYS, ETABS, STAAD.Pro, Minitab</td>
+                    <td className="py-3 px-4">Engineering & Science Researchers</td>
+                    <td className="py-3 px-4">1 - 3 Weeks</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div> */}
         </div>
       </div>
     );

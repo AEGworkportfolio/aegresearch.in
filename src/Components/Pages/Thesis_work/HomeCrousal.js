@@ -156,7 +156,7 @@ const HomeCarousel = () => {
     style={{
       transitionDelay: '1100ms'
     }}
-    onClick={() => window.location.href = "contact-section"}
+    onClick={() => window.location.href = "/contact-section"}
   >
     Contact Us
   </button>

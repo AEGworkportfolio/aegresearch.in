@@ -4,6 +4,7 @@ import HomeCrousal from './HomeCrousal';
 import NewFooter from '../../common/NewFooter';
 import FlowChart from './FlowChart';
 import ContactForm from './ContactForm';
+import GoogleReviews from '../../common/GoogleReviews';
 import researchLogo from '../../../assets/images/logos/Assurance/ResearchLens.jpeg';
 import MIan from './Sidebar/MIan';
 
@@ -293,6 +294,8 @@ const Navigation = () => {
       <div id="research" className="min-h-screen w-full flex items-center justify-center overflow-x-hidden pt-20">
         <FlowChart />
       </div>
+
+      <GoogleReviews />
 
       <div id="contact" className="min-h-screen w-full flex items-center justify-center pt-20">
         <ContactForm />

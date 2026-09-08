@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const ContactWidget = ({
   whatsappNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '6268558700',
@@ -28,19 +29,23 @@ const ContactWidget = ({
               setClicked('whatsapp');
               setTimeout(() => setClicked(''), 200);
             }}
-            className={`bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 cursor-pointer inline-block ${
+            className={`text-white p-3.5 rounded-full shadow-xl transition-all duration-300 transform hover:scale-110 cursor-pointer flex items-center justify-center ${
               clicked === 'whatsapp' ? 'scale-95' : ''
             }`}
             style={{
-              boxShadow: '0 4px 15px rgba(34, 197, 94, 0.4)',
+              backgroundColor: '#25D366',
+              boxShadow: '0 4px 15px rgba(37, 211, 102, 0.45)',
             }}
             title='Chat on WhatsApp'
           >
-            <MessageCircle className='w-6 h-6' />
+            <FaWhatsapp className='w-7 h-7' style={{ color: '#ffffff' }} />
           </a>
 
           {/* Pulse animation for WhatsApp */}
-          <div className='absolute inset-0 bg-green-500 rounded-full animate-ping opacity-20 pointer-events-none'></div>
+          <div
+            className='absolute inset-0 rounded-full animate-ping opacity-25 pointer-events-none'
+            style={{ backgroundColor: '#25D366' }}
+          ></div>
         </div>
       )}
 
@@ -53,19 +58,23 @@ const ContactWidget = ({
               setClicked('phone');
               setTimeout(() => setClicked(''), 200);
             }}
-            className={`bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 cursor-pointer inline-block ${
+            className={`text-white p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 cursor-pointer flex items-center justify-center ${
               clicked === 'phone' ? 'scale-95' : ''
             }`}
             style={{
-              boxShadow: '0 4px 15px rgba(59, 130, 246, 0.4)',
+              backgroundColor: '#2563eb',
+              boxShadow: '0 4px 15px rgba(37, 99, 235, 0.4)',
             }}
             title='Call Now'
           >
-            <Phone className='w-6 h-6' />
+            <Phone className='w-6 h-6' style={{ color: '#ffffff' }} />
           </a>
 
           {/* Pulse animation for Phone */}
-          <div className='absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-20 pointer-events-none'></div>
+          <div
+            className='absolute inset-0 rounded-full animate-ping opacity-20 pointer-events-none'
+            style={{ backgroundColor: '#2563eb' }}
+          ></div>
         </div>
       )}
     </div>

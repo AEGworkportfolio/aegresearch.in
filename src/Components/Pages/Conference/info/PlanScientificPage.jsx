@@ -89,7 +89,7 @@ const PlanScientificPage = () => {
 
               <div className='flex flex-wrap justify-center gap-4 mb-6'>
                 <button
-                  onClick={() => navigate('/SubmitProposalForm')}
+                  onClick={() => navigate('/submit-proposal-form')}
                   className='px-6 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors'
                 >
                   Submit Proposal
@@ -147,7 +147,7 @@ const PlanScientificPage = () => {
                   {/* Submit Proposal Button */}
                   <button
                     className='px-6 py-2.5 sm:px-8 sm:py-3 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg font-semibold hover:scale-105 transition-transform shadow-md hover:shadow-lg'
-                    onClick={() => navigate('/SubmitProposalForm')}
+                    onClick={() => navigate('/submit-proposal-form')}
                   >
                     Submit Proposal
                   </button>

@@ -4,6 +4,7 @@ import ServicesSection from './ServicesSection';
 import ContactSection from './ContactSection';
 import NewFooter from '../../common/NewFooter';
 import ContactWidget from '../../ui/ContactWidget';
+import GoogleReviews from '../../common/GoogleReviews';
 import GlobalStyle from '../../style/Global/GlobalStyle.jsx';
 import typography from '../../../utils/typography';
 
@@ -220,6 +221,7 @@ const Index = () => {
 
       {/* <HeroCarousel videos={videos} typography={typography} /> */}
       <ServicesSection services={services}  typography={typography}/>
+      <GoogleReviews />
       <ContactSection typography={typography} />
       <ContactWidget />
       <NewFooter />
