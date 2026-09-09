@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import '../style/legacy/./Contact.css';
 import { FaUser, FaEnvelope, FaComment } from 'react-icons/fa';
 import ConferenceNav from '../common/ConferenceNav';
-// import Hero from './Hero';
-// import Footer from './Footer';
-// import NewHome from '../pages/Home';
+import NewFooter from '../common/NewFooter';
+import SEO from '../common/SEO';
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -41,6 +40,19 @@ const ContactForm = () => {
 
   return (
     <>
+      <SEO
+        title="Contact Best Thesis Writing Services & Paper Help Bhopal"
+        description="Contact Assurance Education Group for the best thesis writing services in bhopal, Mtech Thesis Writing, PhD Thesis writing help, Paper Writing Bhopal, and Plagiarism Check Bhopal."
+        canonicalPath="/contact-form"
+        keywords={[
+          "best thesis writing services in bhopal",
+          "Paper Writing Bhopal",
+          "PhD Thesis writing service and help",
+          "Mtech Thesis Writing",
+          "Plagiarism Check Bhopal",
+          "Research paper writing and publication"
+        ]}
+      />
       <ConferenceNav />
       <div className='contact-page'>
         <div className='contact-container'>
@@ -133,6 +145,7 @@ const ContactForm = () => {
           </div>
         </div>
       </div>
+      <NewFooter />
     </>
   );
 };

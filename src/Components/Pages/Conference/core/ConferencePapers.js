@@ -348,16 +348,16 @@ const ConferencePapers = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 py-4 sm:py-8 px-3 sm:px-6">
       <SEO 
-        title="SCI Research Paper & Publication Proceedings"
-        description="Browse SCI research paper publication, conference paper proceedings, paper writing resources, and academic publications by Assurance Education Group."
+        title="IEEE & SCI Research Paper Design and Publication Bhopal"
+        description="Browse Research Paper design and publication, IEEE paper writing, SCI paper writing bhopal, Scopus paper writing bhopal, and Conference paper writing publication."
         keywords={[
-          "sci research paper",
-          "research paper publication",
-          "sci paper publication",
-          "paper writing",
-          "best thesis writing services in Bhopal",
-          "aegresearch",
-          "Assurance Education Group"
+          "IEEE paper writing",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal",
+          "Research Paper design and publication",
+          "Research paper writing and publication",
+          "Paper Writing Bhopal",
+          "Conference paper writing publication"
         ]}
         canonicalPath="/conference-papers"
       />

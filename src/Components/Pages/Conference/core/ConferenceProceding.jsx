@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { FileText, ExternalLink, Calendar, MapPin, History, Edit, Trash2 } from 'lucide-react';
 import SEO from '../../../common/SEO';
+import ConferenceNav from '../../../common/ConferenceNav';
+import NewFooter from '../../../common/NewFooter';
 
 const ConferenceProceedings = () => {
   const [selectedConference, setSelectedConference] = useState(0);
@@ -146,7 +148,9 @@ const ConferenceProceedings = () => {
 
   if (currentPage === '/PastConference') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 py-8 px-4">
+      <>
+        <ConferenceNav />
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 pt-28 pb-12 px-4">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           
@@ -320,16 +324,27 @@ const ConferenceProceedings = () => {
           )}
         </div>
       </div>
+      <NewFooter />
+    </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
+    <>
+      <ConferenceNav />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 pt-28 pb-12 px-4">
       <SEO 
-        title="Conference Proceedings & Publications | Assurance Education Group Bhopal"
-        description="Access conference proceedings, research paper publications, and abstracts organized by Assurance Education Group in Bhopal. Call +91 6268558700."
+        title="Conference Paper Writing Publication & Proceedings Bhopal"
+        description="Access conference proceedings and Conference paper writing publication guidance, Research paper writing and publication, SCI paper writing bhopal, and IEEE paper writing."
         canonicalPath="/conference-proceding"
-        keywords="conference proceedings, research paper publication, sci paper publication, thesis writing, paper writing, Bhopal academic conference, aegresearch"
+        keywords={[
+          "Conference paper writing publication",
+          "Research paper writing and publication",
+          "SCI paper writing bhopal",
+          "IEEE paper writing",
+          "Scopus paper writing bhopal",
+          "Paper Writing Bhopal"
+        ]}
       />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
@@ -510,6 +525,8 @@ const ConferenceProceedings = () => {
         </div> */}
       </div>
     </div>
+    <NewFooter />
+  </>
   );
 };
 

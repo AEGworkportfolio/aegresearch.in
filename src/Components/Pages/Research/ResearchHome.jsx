@@ -54,9 +54,18 @@ const ResearchHome = () => {
   return (
     <div className='min-h-screen w-full'>
       <SEO 
-        title="Research Paper Publication & Thesis Writing Services in Bhopal | AEG Research"
-        description="Assurance Education Group (AEG Research) provides premier thesis writing, paper writing, sci research paper guidance, and sci paper publication services in Bhopal. Call +91 6268558700."
-        keywords="best thesis writing services in Bhopal, thesis writing, paper writing, sci research paper, research paper publication, sci paper publication, aegresearch, Assurance Education Group"
+        title="Scientific Research & SCI Scopus Paper Writing Services Bhopal"
+        description="Assurance Education Group provides Scientific Research support, IEEE paper writing, SCI paper writing bhopal, Scopus paper writing bhopal, Research Paper design and publication."
+        keywords={[
+          "Scientific Research",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal",
+          "IEEE paper writing",
+          "Research Paper design and publication",
+          "Research paper writing and publication",
+          "Paper Writing Bhopal",
+          "best thesis writing services in bhopal"
+        ]}
         canonicalPath="/research-home"
       />
       {/* Header - Always visible with white background */}

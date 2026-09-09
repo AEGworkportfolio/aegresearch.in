@@ -157,10 +157,18 @@ const NewWorkshop = () => {
   return (
     <>
       <SEO
-        title="Research & Thesis Writing Workshops in Bhopal | Assurance Education Group"
-        description="Join research paper writing, sci paper publication, and thesis writing workshops by Assurance Education Group in Bhopal. Call +91 6268558700."
+        title="Thesis & Research Paper Writing Workshop Bhopal | Plagiarism Check"
+        description="Join Mtech Thesis Writing, PhD thesis writing help, Research paper writing and publication, and IEEE paper writing workshops by Assurance Education Group in Bhopal."
         canonicalPath="/workshop"
-        keywords="thesis writing workshop Bhopal, sci research paper workshop, paper writing training, research paper publication, best thesis writing services in Bhopal, aegresearch"
+        keywords={[
+          "best thesis writing services in bhopal",
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "Research paper writing and publication",
+          "Plagiarism Check Bhopal",
+          "IEEE paper writing",
+          "Paper Writing Bhopal"
+        ]}
       />
       <ConferenceNav />
       <div className='min-h-screen bg-gradient-to-b from-gray-50 to-white pt-24'>

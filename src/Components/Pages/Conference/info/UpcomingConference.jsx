@@ -13,9 +13,16 @@ const UpcomingConference = () => {
   return (
     <>
       <SEO 
-        title="Upcoming International Conferences"
-        description="Stay updated with upcoming global academic conferences, publication deadlines, events dates and venues."
-        keywords={["upcoming conferences", "academic events", "call for papers", "conference registration"]}
+        title="Upcoming Scientific Research Conferences & IEEE Paper Writing"
+        description="Stay updated with upcoming Scientific Research conferences, IEEE paper writing deadlines, Scopus paper writing bhopal, and Conference paper writing publication events."
+        keywords={[
+          "Scientific Research",
+          "IEEE paper writing",
+          "Conference paper writing publication",
+          "Scopus paper writing bhopal",
+          "SCI paper writing bhopal",
+          "Research paper writing and publication"
+        ]}
         canonicalPath="/upcoming-conference"
       />
       <ConferenceNav />

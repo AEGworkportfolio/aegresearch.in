@@ -82,10 +82,17 @@ const Achievements = ({ embedded = false }) => {
     <div className='py-8'>
       {!embedded && (
         <SEO
-          title="Our Achievements"
-          description="Discover ResearchLens accomplishments, publication papers, NIT and AIIMS recognition, renewable energy developments, and engineering innovations."
-          keywords={["research achievements", "sci research paper", "research paper publication", "nit council recognition", "aiims bhopal recognition", "aegresearch"]}
+          title="Scientific Research & Thesis Writing Achievements Bhopal"
+          description="Discover Assurance Education Group accomplishments in Scientific Research, best thesis writing services in bhopal, Mtech Thesis Writing, and PhD Thesis writing service."
           canonicalPath="/achievements"
+          keywords={[
+            "best thesis writing services in bhopal",
+            "Scientific Research",
+            "PhD Thesis writing service and help",
+            "Mtech Thesis Writing",
+            "Research paper writing and publication",
+            "Paper Writing Bhopal"
+          ]}
           breadcrumbs={[
             { name: "Home", path: "/" },
             { name: "Achievements", path: "/achievements" }

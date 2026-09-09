@@ -83,10 +83,17 @@ const Faq = () => {
   return (
     <>
       <SEO
-        title="Frequently Asked Questions | Thesis & Paper Writing Services Bhopal"
-        description="Find answers to common questions about thesis writing, sci research paper publication, and conference registration with Assurance Education Group in Bhopal. Call +91 6268558700."
+        title="Thesis Writing & Paper Publication FAQ Bhopal | AEG Group"
+        description="Frequently asked questions about best thesis writing services in bhopal, Plagiarism Check Bhopal, Mtech Thesis Writing, PhD Thesis writing service and help."
         canonicalPath="/faq"
-        keywords="thesis writing FAQ, research paper publication FAQ, sci paper publication Bhopal, best thesis writing services in Bhopal, aegresearch"
+        keywords={[
+          "best thesis writing services in bhopal",
+          "Plagiarism Check Bhopal",
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "SCI paper writing bhopal",
+          "Paper Writing Bhopal"
+        ]}
         schemaData={faqSchema}
         breadcrumbs={[
           { name: 'Home', path: '/' },

@@ -30,17 +30,18 @@ const Services = () => {
   return (
     <>
       <SEO 
-        title="Thesis Writing & Paper Writing Services"
-        description="Assurance Education Group (ResearchLens) provides thesis writing, paper writing, SCI research paper support, research paper publication, and SCI paper publication in Bhopal."
+        title="MTech & PhD Thesis Writing Services Bhopal | Paper Writing & Plagiarism Check"
+        description="Comprehensive MTech Thesis Writing, PhD Thesis writing service, Research paper writing and publication, SCI paper writing bhopal, review paper writing and plagiarism check."
         keywords={[
-          "best thesis writing services in Bhopal",
-          "thesis writing",
-          "paper writing",
-          "sci research paper",
-          "research paper publication",
-          "sci paper publication",
-          "aegresearch",
-          "Assurance Education Group"
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "best thesis writing services in bhopal",
+          "Research paper writing and publication",
+          "Paper Writing Bhopal",
+          "Plagiarism Check Bhopal",
+          "Review paper writing bhopal",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal"
         ]}
         canonicalPath="/services"
       />

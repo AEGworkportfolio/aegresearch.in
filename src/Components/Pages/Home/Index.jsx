@@ -139,18 +139,22 @@ const Index = () => {
   return (
     <div className='min-h-screen overflow-hidden relative bg-gradient-to-br from-orange-100 via-orange-50 to-orange-100 font-sans'>
       <SEO 
-        title="Best Thesis Writing Services in Bhopal"
-        description="Assurance Education Group (ResearchLens) offers the best thesis writing services in Bhopal, paper writing, SCI research paper guidance, research paper publication, and SCI paper publication. Call +91 6268558700."
+        title="Best Thesis Writing Services in Bhopal | PhD & MTech Thesis Help"
+        description="Assurance Education Group provides the best thesis writing services in Bhopal, MTech & PhD thesis writing, Scientific Research, research paper writing & publication, SCI & Scopus paper writing, and plagiarism check."
         keywords={[
-          "best thesis writing services in Bhopal",
-          "thesis writing",
-          "paper writing",
-          "sci research paper",
-          "research paper publication",
-          "sci paper publication",
-          "aegresearch",
-          "Assurance Education Group",
-          "thesis writing Bhopal"
+          "best thesis writing services in bhopal",
+          "Scientific Research",
+          "Mtech Thesis Writing",
+          "Research paper writing and publication",
+          "PhD Thesis writing service and help",
+          "Research Paper design and publication",
+          "Paper Writing Bhopal",
+          "Plagiarism Check Bhopal",
+          "Review paper writing bhopal",
+          "IEEE paper writing",
+          "Scopus paper writing bhopal",
+          "SCI paper writing bhopal",
+          "Conference paper writing publication"
         ]}
         canonicalPath="/"
         schemaData={schemaData}

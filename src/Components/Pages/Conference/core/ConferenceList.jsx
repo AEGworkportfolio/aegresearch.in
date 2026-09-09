@@ -12,16 +12,17 @@ const ConferenceList = ({ isEmbedded = false }) => {
     <>
       {!isEmbedded && (
         <SEO
-          title="Conference Hub | Attend & Organize Scientific Conferences in Bhopal"
-          description="Attend, organize or join premier scientific conferences with Assurance Education Group in Bhopal. Support for research paper publication, proceedings and academic-industry collaboration. Call +91 6268558700."
+          title="Scientific Research Conferences & Conference Paper Writing Publication"
+          description="Attend and organize premier Scientific Research conferences in Bhopal. IEEE paper writing, Conference paper writing publication, SCI & Scopus paper writing help."
           canonicalPath="/conference-list"
           keywords={[
-            "scientific conferences Bhopal",
-            "organize a conference",
-            "conference proceedings publication",
-            "research paper publication",
-            "sci paper publication",
-            "aegresearch"
+            "Conference paper writing publication",
+            "Scientific Research",
+            "IEEE paper writing",
+            "Paper Writing Bhopal",
+            "Scopus paper writing bhopal",
+            "SCI paper writing bhopal",
+            "Research paper writing and publication"
           ]}
           breadcrumbs={[
             { name: "Home", path: "/" },

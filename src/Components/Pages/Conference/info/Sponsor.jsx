@@ -95,10 +95,17 @@ const Sponsor = () => {
   return (
     <>
       <SEO
-        title="Conference Sponsors & Publication Partners | Assurance Education Group Bhopal"
-        description="Discover Scopus, UGC CARE, and book publishing partners of Assurance Education Group for research paper publication in Bhopal. Call +91 6268558700."
+        title="IEEE SCI Scopus Paper Writing & Publication Partners Bhopal"
+        description="Discover Scopus, IEEE paper writing, SCI paper writing bhopal, and research paper publication partners of Assurance Education Group."
         canonicalPath="/sponsor"
-        keywords="conference sponsors, publication support, sci research paper, research paper publication, sci paper publication, thesis writing, Bhopal education group, aegresearch"
+        keywords={[
+          "IEEE paper writing",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal",
+          "Research paper writing and publication",
+          "Research Paper design and publication",
+          "Paper Writing Bhopal"
+        ]}
       />
       <ConferenceNav />
       <div className='min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 pt-24'>

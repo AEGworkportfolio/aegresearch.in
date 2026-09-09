@@ -330,10 +330,15 @@ const ConferenceGallery = () => {
   return (
     <>
       <SEO 
-        title="Conference Gallery & Event Highlights | Assurance Education Group Bhopal"
-        description="Explore photos and highlights from international conferences and seminars hosted by Assurance Education Group in Bhopal. Call +91 6268558700."
+        title="Scientific Research Conference Gallery | AEG Group Bhopal"
+        description="Explore photos and highlights from Scientific Research conferences, Conference paper writing publication events, and thesis writing seminars in Bhopal."
         canonicalPath="/conference-gallery"
-        keywords="conference gallery, academic event photos, Bhopal conference highlights, thesis writing, research paper publication, aegresearch"
+        keywords={[
+          "Scientific Research",
+          "Conference paper writing publication",
+          "Paper Writing Bhopal",
+          "best thesis writing services in bhopal"
+        ]}
       />
       <ConferenceNav />
       <div className='min-h-screen bg-gradient-to-br pt-8'>

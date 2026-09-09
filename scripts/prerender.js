@@ -129,6 +129,7 @@ async function prerender() {
             if (el.getAttribute('name')) return `meta:name:${el.getAttribute('name')}`;
             if (el.getAttribute('property')) return `meta:property:${el.getAttribute('property')}`;
           }
+          if (tag === 'script' && el.getAttribute('type') === 'application/ld+json') return 'script:ld+json';
           return null;
         };
         const managed = new Set(

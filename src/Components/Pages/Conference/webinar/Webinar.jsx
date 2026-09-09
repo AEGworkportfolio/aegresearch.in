@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ConferenceNav from '../../../common/ConferenceNav';
+import NewFooter from '../../../common/NewFooter';
 import SEO from '../../../common/SEO';
 
 const Webinar = () => {
@@ -13,13 +14,20 @@ const Webinar = () => {
   return (
     <>
       <SEO 
-        title="Webinars & Online Seminars"
-        description="Join our upcoming webinars and interactive online sessions hosted by industry leaders and academic experts."
-        keywords={["webinars", "online seminars", "live sessions", "academic webinars"]}
+        title="Scientific Research Webinars & Paper Writing Workshops Bhopal"
+        description="Join interactive Scientific Research webinars, Mtech Thesis Writing workshops, PhD thesis writing help, and Research paper writing and publication sessions."
+        keywords={[
+          "Scientific Research",
+          "Research paper writing and publication",
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "Paper Writing Bhopal",
+          "IEEE paper writing"
+        ]}
         canonicalPath="/webinar"
       />
       <ConferenceNav />
-      <div className='min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 flex items-center justify-center p-4'>
+      <div className='min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 flex items-center justify-center p-4 pt-24 pb-12'>
         <div
           className={`text-center transform transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -105,6 +113,7 @@ const Webinar = () => {
           </div>
         </div>
       </div>
+      <NewFooter />
     </>
   );
 };

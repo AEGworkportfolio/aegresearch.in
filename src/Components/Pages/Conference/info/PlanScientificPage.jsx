@@ -64,9 +64,16 @@ const PlanScientificPage = () => {
   return (
     <>
       <SEO 
-        title="Plan International Scientific Conference"
-        description="Collaborate with us to plan and organize international scientific conferences. Get access to Article Management, Schedules, Submissions and more systems."
-        keywords={["conference planning", "scientific conferences", "proposal submission", "conference organizer"]}
+        title="Scientific Research Paper Writing & Journal Publication Support"
+        description="Plan and organize Scientific Research conferences, Research paper writing and publication, Review paper writing bhopal, and SCI paper writing bhopal with Assurance Education Group."
+        keywords={[
+          "Scientific Research",
+          "Research paper writing and publication",
+          "Review paper writing bhopal",
+          "Paper Writing Bhopal",
+          "Conference paper writing publication",
+          "SCI paper writing bhopal"
+        ]}
         canonicalPath="/plan-scientific-page"
       />
       <ConferenceNav />

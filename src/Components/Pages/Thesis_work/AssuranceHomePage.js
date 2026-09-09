@@ -8,18 +8,18 @@ const AssuranceHomePage = () => {
   return (
     <div>
       <SEO 
-        title="Best Thesis Writing Services in Bhopal | Thesis Writing & SCI Paper Publication"
-        description="Assurance Education Group provides top-rated thesis writing, paper writing, SCI research paper guidance, and SCI paper publication services in Bhopal. Contact +91 6268558700."
+        title="Best Thesis Writing Services in Bhopal | PhD & MTech Thesis Writing"
+        description="Assurance Education Group provides the best thesis writing services in Bhopal, MTech thesis writing, PhD thesis writing help, paper writing, plagiarism check, SCI & Scopus paper publication."
         keywords={[
-          "best thesis writing services in Bhopal",
-          "thesis writing",
-          "paper writing",
-          "sci research paper",
-          "research paper publication",
-          "sci paper publication",
-          "aegresearch",
-          "Scopus paper publication",
-          "Assurance Education Group"
+          "best thesis writing services in bhopal",
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "Paper Writing Bhopal",
+          "Plagiarism Check Bhopal",
+          "Review paper writing bhopal",
+          "Research paper writing and publication",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal"
         ]}
         canonicalPath="/thesis-home"
         breadcrumbs={[

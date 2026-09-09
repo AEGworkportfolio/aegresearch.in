@@ -110,9 +110,17 @@ const Products = () => {
   return (
     <>
       <SEO 
-        title="Natural Fiber Mats & Research Lab Products | AEG Research Bhopal"
-        description="Explore research-grade natural fiber mats (Areca, Bamboo, Banana, Jute, Coir, Sisal) and specialized laboratory equipment by Assurance Education Group in Bhopal."
-        keywords={["natural fiber mats", "civil lab equipment", "areca fiber mat", "bamboo fiber mat", "jute mat", "AEG Research Bhopal"]}
+        title="Research Paper Design and Publication | SCI Scopus Products Bhopal"
+        description="Explore Research Paper design and publication solutions, IEEE paper writing, SCI paper writing bhopal, Scopus paper writing, and specialized research equipment by Assurance Education Group in Bhopal."
+        keywords={[
+          "Research Paper design and publication",
+          "Research paper writing and publication",
+          "SCI paper writing bhopal",
+          "Scopus paper writing bhopal",
+          "IEEE paper writing",
+          "Paper Writing Bhopal",
+          "Scientific Research"
+        ]}
         canonicalPath="/products"
         schemaData={productSchema}
         breadcrumbs={[

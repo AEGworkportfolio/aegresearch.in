@@ -17,21 +17,27 @@ const SEO = ({
   const siteName = 'ResearchLens | Assurance Education Group';
   const domain = DOMAIN;
 
-  const defaultTitle = 'Best Thesis Writing Services in Bhopal | ResearchLens - AEG Group';
+  const defaultTitle = 'Best Thesis Writing Services in Bhopal | PhD & MTech Thesis Help';
   const defaultDescription =
-    'Assurance Education Group (ResearchLens) offers the best thesis writing services in Bhopal, thesis writing, paper writing, SCI research paper assistance, research paper publication, SCI & Scopus paper publication. Contact +91 6268558700.';
+    'Assurance Education Group offers the best thesis writing services in Bhopal, MTech & PhD thesis writing, Scientific Research paper writing and publication, IEEE, SCI & Scopus paper writing, plagiarism check, and conference paper publication. Call +91 6268558700.';
   const defaultKeywords = [
-    'best thesis writing services in Bhopal',
-    'thesis writing',
-    'paper writing',
-    'sci research paper',
-    'research paper publication',
-    'sci paper publication',
-    'aegresearch',
-    'Scopus paper publication',
-    'Assurance Education Group',
+    'best thesis writing services in bhopal',
+    'Scientific Research',
+    'Mtech Thesis Writing',
+    'Research paper writing and publication',
+    'PhD Thesis writing service and help',
+    'Research Paper design and publication',
+    'Paper Writing Bhopal',
+    'Plagiarism Check Bhopal',
+    'Review paper writing bhopal',
+    'IEEE paper writing',
+    'Scopus paper writing bhopal',
+    'SCI paper writing bhopal',
+    'Conference paper writing publication',
     'thesis writing Bhopal',
-    'dissertation help Bhopal'
+    'dissertation help Bhopal',
+    'Assurance Education Group',
+    'aegresearch'
   ];
 
   // Append a short brand suffix, but only when it keeps the title reasonably

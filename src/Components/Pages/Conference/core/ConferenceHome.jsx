@@ -9,9 +9,17 @@ const ConferenceHome = () => {
   return (
     <>
       <SEO 
-        title="Conferences & Academic Events"
-        description="Explore upcoming international conferences, seminars, and academic events organized by AEG Research Solutions."
-        keywords={["academic conferences", "upcoming conferences", "seminars", "call for papers", "AEG Research Solutions"]}
+        title="Conference Paper Writing Publication & Scientific Conferences Bhopal"
+        description="Organize and publish with Assurance Education Group - Conference paper writing publication, IEEE paper writing, SCI paper writing bhopal, and Scopus paper writing."
+        keywords={[
+          "Conference paper writing publication",
+          "Scientific Research",
+          "IEEE paper writing",
+          "Scopus paper writing bhopal",
+          "SCI paper writing bhopal",
+          "Research paper writing and publication",
+          "Paper Writing Bhopal"
+        ]}
         canonicalPath="/conference-home"
       />
       <ConferenceNav />

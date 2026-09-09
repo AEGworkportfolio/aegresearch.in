@@ -26,9 +26,15 @@ const PastConference = () => {
   return (
     <>
       <SEO 
-        title="AIC-RAETHM 2025 Annual Conference"
-        description="Review details of the Annual International Conference On Recent Advances in Engineering Technology, Healthcare & Management (AIC-RAETHM 2025) held on 10th & 11th Jan 2025."
-        keywords={["AIC-RAETHM 2025", "international conference bhopal", "Vidhyapeeth institute", "engineering technology healthcare and management"]}
+        title="Past Scientific Research Conferences & Proceedings Archive Bhopal"
+        description="Review details of past Scientific Research conferences, Conference paper writing publication proceedings, IEEE paper writing, and SCI paper writing bhopal events."
+        keywords={[
+          "Conference paper writing publication",
+          "Scientific Research",
+          "IEEE paper writing",
+          "SCI paper writing bhopal",
+          "Research paper writing and publication"
+        ]}
         canonicalPath="/past-conference"
       />
       <ConferenceNav />

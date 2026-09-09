@@ -155,10 +155,17 @@ const tools = [
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <SEO
-        title="Best Thesis Writing Tools & Research Implementation Services in Bhopal | Assurance Education Group"
-        description="Explore essential thesis writing, sci research paper implementation, MATLAB, SPSS, and paper writing tools curated by Assurance Education Group in Bhopal. Call +91 6268558700."
+        title="Thesis Writing & Plagiarism Check Tools Bhopal | ResearchLens"
+        description="Explore essential Mtech Thesis Writing, PhD Thesis writing help, Plagiarism Check Bhopal, and Research paper writing tools by Assurance Education Group."
         canonicalPath="/thesis-tools"
-        keywords="best thesis writing services in Bhopal, thesis writing, paper writing, sci research paper, research paper publication, sci paper publication, aegresearch, thesis tools"
+        keywords={[
+          "Plagiarism Check Bhopal",
+          "Mtech Thesis Writing",
+          "PhD Thesis writing service and help",
+          "best thesis writing services in bhopal",
+          "Paper Writing Bhopal",
+          "Review paper writing bhopal"
+        ]}
       />
       <div className="max-w-6xl mx-auto">
         {/* Header */}

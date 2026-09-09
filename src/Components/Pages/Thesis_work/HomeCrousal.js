@@ -81,6 +81,15 @@ const HomeCarousel = () => {
     setIsAutoScrolling(!isAutoScrolling);
   };
 
+  const handleContactClick = () => {
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.href = '/contact-form';
+    }
+  };
+
   return (
     <div className="bg-gray-900">
       {/* Carousel Container with dynamic height */}
@@ -156,16 +165,15 @@ const HomeCarousel = () => {
     style={{
       transitionDelay: '1100ms'
     }}
-    onClick={() => window.location.href = "/contact-section"}
+    onClick={handleContactClick}
   >
     Contact Us
   </button>
 </div>
-
-              </div>
-            </div>
-          </div>
-        ))}
+  </div>
+  </div>
+  </div>
+  ))}
 
         {/* Navigation Arrows */}
         <button
