@@ -11,7 +11,7 @@ const Faq = () => {
     {
       question: 'Which is the best thesis writing service in Bhopal?',
       answer:
-        'Assurance Education Group (ResearchLens / aegresearch) is a leading thesis writing service in Bhopal, offering end-to-end support from topic selection and research methodology to writing, editing, plagiarism checks and viva preparation. Call +91 6268558700 to discuss your requirements.',
+        'AsResearch Lens is a venture of AEG Consultancy Services Private Limited, formerly known as Assurance Educational Group. We support researchers worldwide with expert guidance in research, simulation, model development, and academic publishing, aligned with international standards of quality and research integrity.',
     },
     {
       question: 'Do you help with paper writing and SCI research paper preparation?',

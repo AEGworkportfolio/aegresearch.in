@@ -39,9 +39,53 @@ const SubmitProposalForm = () => {
   const handleSubmit = async e => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    // TODO: Implement actual form submission logic
-    setIsSubmitting(false);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '1957f5b0-d2fa-400e-b21c-35842cff2e51',
+          from_name: 'Conference Proposal Submission',
+          subject: `Conference Proposal: ${formData.cname || formData.univ} (${formData.name})`,
+          ...formData,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert('Thank you! Your conference proposal has been submitted successfully to aegresearchlens@gmail.com.');
+        setFormData({
+          univ: '',
+          country: '',
+          state: '',
+          name: '',
+          dept: '',
+          des: '',
+          email: '',
+          phone: '',
+          cname: '',
+          date: '',
+          count: '',
+          intcount: '',
+          natcount: '',
+          intuni: '',
+          natuni: '',
+          msg: '',
+        });
+      } else {
+        alert('Failed to submit proposal: ' + (result.message || 'Please try again.'));
+      }
+    } catch (error) {
+      console.error('Proposal submission error:', error);
+      alert('Network error. Failed to submit proposal. Please check your connection.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const Section = ({ title, icon: Icon, children, id }) => (

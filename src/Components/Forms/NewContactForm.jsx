@@ -20,22 +20,34 @@ const NewContactForm = () => {
   const handleSubmit = async e => {
     e.preventDefault();
 
-    // Sending form data to backend API endpoint http://localhost:8000/api/send-email
-    const response = await fetch('http://localhost:8000/api/send-email', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '1957f5b0-d2fa-400e-b21c-35842cff2e51',
+          from_name: 'Research Lens / AEG Contact',
+          subject: `Contact Inquiry from ${formData.name}`,
+          ...formData,
+        }),
+      });
 
-    if (response.ok) {
-      alert('Message Submitted!');
-      // / Scroll back to the form after submission
-      const formElement = document.querySelector('.form-container');
-      formElement.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      alert('Failed to send message!');
+      const result = await response.json();
+
+      if (result.success) {
+        alert('Thank you! Your message has been sent successfully to aegresearchlens@gmail.com.');
+        setFormData({ name: '', email: '', message: '' });
+        const formElement = document.querySelector('.form-container');
+        if (formElement) formElement.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        alert('Failed to send message: ' + (result.message || 'Please try again.'));
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert('Network error. Failed to send message. Please try again.');
     }
   };
 
@@ -124,8 +136,8 @@ const NewContactForm = () => {
             </div>
 
             <div className='contact-details'>
-              <p> Address:329 Kalpana Nagar, BHEL, Bhopal, Madhya Pradesh </p>
-              <p>Pin No.:462022</p>
+              <p> Address:329 kalpana nagar, BHEL, Bhopal, Madhya Pradesh 462022 </p>
+             
               <p>Email: aeggrouphelpdesk@gmail.com</p>
               <p>Contact No.: 6268558700</p>
             </div>

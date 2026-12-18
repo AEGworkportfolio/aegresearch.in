@@ -265,6 +265,17 @@ const NewFooter = () => {
                 />
                 <span>aeggrouphelpdesk@gmail.com</span>
               </a>
+              <a
+                href='mailto:aegresearchlens@gmail.com'
+                className='flex items-center gap-2 text-sm text-gray-400 hover:text-blue-400 transition-colors duration-200 group'
+                style={{ textDecoration: 'none' }}
+              >
+                <Mail
+                  className='w-5 h-5 flex-shrink-0'
+                  style={{ color: '#60A5FA', minWidth: '20px', minHeight: '20px' }}
+                />
+                <span>aegresearchlens@gmail.com</span>
+              </a>
               <motion.div
                 className='flex items-center gap-2 text-sm text-gray-400 cursor-pointer'
                 whileHover={{ color: '#60A5FA' }}
@@ -279,9 +290,7 @@ const NewFooter = () => {
               >
                 <MapPin className='w-4 h-4 text-blue-400 mt-0.5' />
                 <div>
-                  <p>329 Kalpana Nagar, BHEL</p>
-                  <p>Bhopal, Madhya Pradesh</p>
-                  <p>Pin No.:462022</p>
+                  <p>329 kalpana nagar, BHEL, Bhopal, Madhya Pradesh 462022</p>
                 </div>
               </motion.div>
             </div>
@@ -293,13 +302,24 @@ const NewFooter = () => {
 
         {/* Copyright Notice */}
         <motion.div
-          className='mt-10 pt-8 border-t border-gray-800 text-center text-sm text-gray-500'
+          className='mt-12 pt-8 border-t border-slate-700/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400'
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           viewport={{ once: true }}
         >
-          © {new Date().getFullYear()} AEG Group. All rights reserved.
+          <div>
+            © {new Date().getFullYear()} AEG Group - <span className="text-brand-orange">Research Lens</span>. All rights reserved.
+          </div>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/terms-and-conditions"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="text-slate-400 hover:text-brand-orange transition-colors"
+            >
+              Terms &amp; Conditions
+            </Link>
+          </div>
         </motion.div>
       </div>
     </footer>

@@ -1,3 +1,30 @@
+:root {
+  /* ========================================================
+     Research Lens Core Color Palette
+     #334155, #FF6B35, #FFE5DB, #2563EB, #A82020, #580707
+     ======================================================== */
+  --color-slate: #334155;
+  --color-orange: #FF6B35;
+  --color-peach: #FFE5DB;
+  --color-blue: #2563EB;
+  --color-crimson: #A82020;
+  --color-maroon: #580707;
+
+  --color-slate-rgb: 51 65 85;
+  --color-orange-rgb: 255 107 53;
+  --color-peach-rgb: 255 229 219;
+  --color-blue-rgb: 37 99 235;
+  --color-crimson-rgb: 168 32 32;
+  --color-maroon-rgb: 88 7 7;
+
+  --color-334155: #334155;
+  --color-FF6B35: #FF6B35;
+  --color-FFE5DB: #FFE5DB;
+  --color-2563EB: #2563EB;
+  --color-A82020: #A82020;
+  --color-580707: #580707;
+}
+
 body {
     /* font-family: 'Roboto', sans-serif; */
     /* font-family: "Poppins", sans-serif; */
